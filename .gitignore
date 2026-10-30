@@ -1,0 +1,15 @@
+# Data and run outputs stay out of git (sync them through S3 or a shared drive instead)
+data/
+results/
+*.pt
+*.npy
+*.npz
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

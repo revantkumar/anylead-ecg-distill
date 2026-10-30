@@ -1,0 +1,84 @@
+# anylead-ecg-distill
+
+**From Smartwatch to Hospital ECG: Distilling a 12-Lead Teacher into One Classifier for Four Lead Sets**
+Stanford CS230 (Fall 2026) project by Revant Kumar and Praphull Kumar.
+
+One ECG classifier for four lead sets (lead I; I + II; I + II + V2; all 12), trained on PTB-XL v1.0.3
+with a random lead set per record and a frozen 12-lead teacher. The full plan, with every number to
+check against, is the team's "ECG project plan" doc.
+
+## Repo layout
+
+```
+data/       PTB-XL and the cached arrays (git-ignored; build them with prepare_data.py)
+figures/    plots for the report and poster
+results/    one folder per run: config, checkpoints, fold-9 and fold-10 logits (git-ignored)
+src/
+  prepare_data.py   labels, folds, meta.csv, X.npy, normalization stats (checks every count)
+  plot_classes.py   class counts and classes per ECG
+  models.py         resnet1d_wang ported to PyTorch (python src/models.py checks shapes)
+  datasets.py       dataset and lead masks (python src/datasets.py data checks the masks)
+  losses.py         distill_loss (python src/losses.py runs the plan's checks)
+  train.py          one script for every run: teacher, specialist, distilled, any-lead
+  smoke.py          two-batch smoke test
+```
+
+Week 3 and 4 add `evaluate.py` (metrics and the patient bootstrap) and `cache_teacher.py`.
+
+## Week 1 on a Mac
+
+Run these in Terminal from the repo folder (`cd ~/GitRepos/anylead-ecg-distill`).
+
+**1. Python environment** (Python 3.11 or newer; check with `python3 --version`)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # do this in every new Terminal window
+pip install -r requirements.txt
+```
+
+**2. Download PTB-XL v1.0.3** (1.7 GB zip, PhysioNet, CC BY 4.0)
+
+```bash
+mkdir -p data/raw && cd data/raw
+curl -L -o ptbxl.zip https://physionet.org/content/ptb-xl/get-zip/1.0.3/
+unzip -q ptbxl.zip && rm ptbxl.zip
+cd ../..
+```
+
+**3. Build the cached dataset** (a few minutes). Every line it prints should say OK.
+
+```bash
+python src/prepare_data.py --raw data/raw --out data
+python src/plot_classes.py          # saves figures/class_counts.png
+```
+
+**4. Check the model, the loss and the masks**
+
+```bash
+python src/models.py                # output (4, 5); 473,349 and 484,101 parameters
+python src/losses.py
+python src/datasets.py data         # L1 input nonzero only in channels 0 and 12
+```
+
+**5. Smoke test, then a two-minute training test**
+
+```bash
+python src/smoke.py                 # should end with PASS
+python src/train.py --run test_teacher --kind teacher --epochs 2 --n_train 512
+```
+
+The Mac's GPU (PyTorch's `mps` device) is used automatically. The real runs (E1 onward) go on AWS.
+
+## Naming runs
+
+`<experiment>_<lead set or setting>_s<seed>`, for example `E1_s0`, `E2_L2_s1`, `E2_L1_lr0.03_s0`,
+`E3_a0.7_T2_s0`, `E5_s1`. Copy each sweep winner's folder to `E2_L1_s0` or `E3_s0`.
+
+## Credits
+
+- Data: PTB-XL v1.0.3 (Wagner et al., PhysioNet, 2022; CC BY 4.0). Cite the dataset, the
+  Scientific Data paper and the standard PhysioNet citation.
+- Model: ported from the PTB-XL benchmark (Strodthoff et al., 2021,
+  github.com/helme/ecg_ptbxl_benchmarking, GPL-3.0). If you publish code that copies it, release
+  that code under GPL-3.0 too.
