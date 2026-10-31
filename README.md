@@ -29,22 +29,32 @@ Week 3 and 4 add `evaluate.py` (metrics and the patient bootstrap) and `cache_te
 
 Run these in Terminal from the repo folder (`cd ~/GitRepos/anylead-ecg-distill`).
 
-**1. Python environment** (Python 3.11 or newer; check with `python3 --version`)
+**1. Python environment.** Use Python 3.13 (the version the code was tested on; 3.12 and 3.14 also
+work). Python 3.15 does not work: PyTorch 2.14.1 has no build for it. PyTorch's Mac build also needs
+macOS 14 or newer (check with `sw_vers -productVersion`).
 
 ```bash
-python3 -m venv .venv
+pyenv install 3.13                 # one time, a few minutes; skip if `pyenv versions` already lists a 3.13
+"$(pyenv root)/versions/$(pyenv latest 3.13)/bin/python3" -m venv .venv
 source .venv/bin/activate          # do this in every new Terminal window
+python --version                   # should print Python 3.13.x
 pip install -r requirements.txt
 ```
 
-**2. Download PTB-XL v1.0.3** (1.7 GB zip, PhysioNet, CC BY 4.0)
+Without pyenv: `brew install python@3.13`, then `python3.13 -m venv .venv` in place of the second line.
+
+**2. Download PTB-XL v1.0.3** (1.7 GB zip, 3.0 GB unzipped, PhysioNet, CC BY 4.0). Leave about 6 GB
+free: the zip, the unzipped files and the 1 GB `X.npy`.
 
 ```bash
 mkdir -p data/raw && cd data/raw
-curl -L -o ptbxl.zip https://physionet.org/content/ptb-xl/get-zip/1.0.3/
+curl -L --fail -o ptbxl.zip https://physionet.org/content/ptb-xl/get-zip/1.0.3/
+ls -lh ptbxl.zip                   # should be about 1.7G; if it is only a few KB, download it in the browser
 unzip -q ptbxl.zip && rm ptbxl.zip
 cd ../..
 ```
+
+If the download stops partway, rerun the `curl` line with `-C -` added to pick up where it stopped.
 
 **3. Build the cached dataset** (a few minutes). Every line it prints should say OK.
 
