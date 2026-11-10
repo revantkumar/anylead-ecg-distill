@@ -15,6 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.lines import Line2D
 
 from evaluate import CLASSES, labels, load_logits, score
 
@@ -24,6 +25,7 @@ REPLICATION = {"L1": 0.830, "L2": 0.891, "L12": 0.920}   # macro-AUC (plan: Prio
 REPLICATION_MI = {"L1": 0.777, "L12": 0.920}             # MI AUC (plan: ECG basics)
 BENCHMARK = 0.930                                          # resnet1d_wang, 12 leads, PTB-XL v1.0.1
 BLUE, GREY, DARK = "#2a78d6", "#9b9a95", "#262626"
+MARKERS = {"NORM": "s", "MI": "o", "STTC": "^", "CD": "D", "HYP": "v"}
 
 
 def run_name(lead_set, seed):
@@ -64,31 +66,25 @@ def main():
     left.set_ylabel("macro-AUC")
     left.legend(fontsize=8, loc="lower right", frameon=False)
 
+    # Each class has its own marker shape, named in the legend. Labels at the line ends cannot work
+    # here: classes often finish within 0.001 of each other (MI and STTC do at 12 leads). The grey
+    # markers are drawn over the MI line so a class that coincides with MI stays visible.
+    handles = []
     for c in CLASSES:
         mi = c == "MI"
-        right.plot(x, df[f"auc_{c}"].values, "-o", color=BLUE if mi else GREY, lw=2.4 if mi else 1.3,
-                   ms=6 if mi else 4, zorder=3 if mi else 2)
+        ys = df[f"auc_{c}"].values
+        right.plot(x, ys, color=BLUE if mi else GREY, lw=2.4 if mi else 1.3, zorder=3 if mi else 2)
+        right.plot(x, ys, ls="none", marker=MARKERS[c], ms=6.5 if mi else 5, color=BLUE if mi else GREY,
+                   mec="white" if mi else GREY, mew=0.8, zorder=3 if mi else 4)
+        handles.append(Line2D([], [], color=BLUE if mi else GREY, lw=2.4 if mi else 1.3, marker=MARKERS[c],
+                              ms=6.5 if mi else 5, mec="white" if mi else GREY, mew=0.8, label=c))
     right.scatter([SETS.index(s) for s in REPLICATION_MI], list(REPLICATION_MI.values()), s=40,
-                  facecolors="none", edgecolors=BLUE, lw=1.2, zorder=2, label="replication MI AUC")
-    # Class names at the right end, spread out so close lines do not print on top of each other,
-    # each joined to its line's end point by a thin leader line so the pairing stays clear
-    lo, hi = right.get_ylim()
-    gap = 0.055 * (hi - lo)
-    ends = sorted((df[f"auc_{c}"].iloc[-1], c) for c in CLASSES)
-    ys = [ends[0][0]]
-    for y, _ in ends[1:]:
-        ys.append(max(y, ys[-1] + gap))
-    shift = max(0.0, ys[-1] - (hi - 0.01 * (hi - lo)))   # keep the top label inside the axes
-    for (y_end, c), y_text in zip(ends, ys):
-        mi = c == "MI"
-        right.annotate(c, (3, y_end), xytext=(3.22, y_text - shift), va="center", fontsize=9,
-                       color=BLUE if mi else DARK, fontweight="bold" if mi else "normal",
-                       arrowprops=dict(arrowstyle="-", color=BLUE if mi else GREY, lw=0.8,
-                                       shrinkA=0, shrinkB=3))
-    right.set_title("AUC by class (MI highlighted)", fontsize=10)
+                  facecolors="none", edgecolors=BLUE, lw=1.2, zorder=2)
+    handles.append(Line2D([], [], ls="none", marker="o", ms=6, mfc="none", mec=BLUE, mew=1.2,
+                          label="MI, replication (small CNN)"))
+    right.legend(handles=handles, ncol=2, fontsize=8, loc="lower right", frameon=False, columnspacing=1.2)
+    right.set_title("AUC by class, same runs (MI highlighted)", fontsize=10)
     right.set_ylabel("AUC")
-    right.legend(fontsize=8, loc="lower right", frameon=False)
-    right.set_xlim(-0.3, 3.75)
 
     for ax in (left, right):
         ax.set_xticks(list(x), NAMES, fontsize=9)
