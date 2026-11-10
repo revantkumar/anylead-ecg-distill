@@ -52,8 +52,10 @@ def main():
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2))
     x = range(len(SETS))
     left.plot(x, df.macro_auc, "-o", color=DARK, lw=2, ms=7, label="ours: E2 specialists, E1 teacher (L12)", zorder=3)
-    for i, v in enumerate(df.macro_auc):
-        left.annotate(f"{v:.3f}", (i, v), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=9)
+    for i, v in enumerate(df.macro_auc):   # lead I's label goes to the left, clear of the line and the grey dot
+        left.annotate(f"{v:.3f}", (i, v), textcoords="offset points", xytext=(-9, 0) if i == 0 else (0, 9),
+                      ha="right" if i == 0 else "center", va="center" if i == 0 else "bottom", fontsize=9)
+    left.set_xlim(-0.45, 3.3)
     rx = [SETS.index(s) for s in REPLICATION]
     left.scatter(rx, list(REPLICATION.values()), s=45, color=GREY, zorder=2, label="replication: small CNN per lead set")
     left.scatter([3], [BENCHMARK], s=70, facecolors="none", edgecolors=DARK, lw=1.5, zorder=2,
@@ -68,7 +70,8 @@ def main():
                    ms=6 if mi else 4, zorder=3 if mi else 2)
     right.scatter([SETS.index(s) for s in REPLICATION_MI], list(REPLICATION_MI.values()), s=40,
                   facecolors="none", edgecolors=BLUE, lw=1.2, zorder=2, label="replication MI AUC")
-    # Class names at the right end, spread out so close lines do not print on top of each other
+    # Class names at the right end, spread out so close lines do not print on top of each other,
+    # each joined to its line's end point by a thin leader line so the pairing stays clear
     lo, hi = right.get_ylim()
     gap = 0.055 * (hi - lo)
     ends = sorted((df[f"auc_{c}"].iloc[-1], c) for c in CLASSES)
@@ -78,12 +81,14 @@ def main():
     shift = max(0.0, ys[-1] - (hi - 0.01 * (hi - lo)))   # keep the top label inside the axes
     for (y_end, c), y_text in zip(ends, ys):
         mi = c == "MI"
-        right.annotate(c, (3, y_end), xytext=(3.12, y_text - shift), va="center", fontsize=9,
-                       color=BLUE if mi else DARK, fontweight="bold" if mi else "normal")
+        right.annotate(c, (3, y_end), xytext=(3.22, y_text - shift), va="center", fontsize=9,
+                       color=BLUE if mi else DARK, fontweight="bold" if mi else "normal",
+                       arrowprops=dict(arrowstyle="-", color=BLUE if mi else GREY, lw=0.8,
+                                       shrinkA=0, shrinkB=3))
     right.set_title("AUC by class (MI highlighted)", fontsize=10)
     right.set_ylabel("AUC")
     right.legend(fontsize=8, loc="lower right", frameon=False)
-    right.set_xlim(-0.3, 3.6)
+    right.set_xlim(-0.3, 3.75)
 
     for ax in (left, right):
         ax.set_xticks(list(x), NAMES, fontsize=9)
