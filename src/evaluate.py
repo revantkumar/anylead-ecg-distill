@@ -1,4 +1,4 @@
-"""Score saved predictions (plan: Evaluation and error analysis). The bootstrap is added in week 4.
+"""Score saved predictions (plan: Evaluation and error analysis).
 
     python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0             # fold 9 (validation), the default
     python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 --fold 10   # fold 10 (test): finished runs only

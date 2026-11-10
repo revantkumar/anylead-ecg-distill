@@ -1,4 +1,4 @@
-"""Week 1 check: class counts and the number of classes per ECG (plan: Week 1).
+"""Class counts and the number of classes per ECG (plan: Class balance).
 
     python src/plot_classes.py            # reads data/label_counts.json
 Saves figures/class_counts.png. The per-class bars should match the plan's

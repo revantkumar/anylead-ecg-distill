@@ -40,4 +40,4 @@ for step in range(steps):
     if step % 50 == 0 or step == steps - 1:
         print(f"step {step:3d}  training loss {loss.item():.4f}  ({time.time() - t0:.0f}s on {device})", flush=True)
 print("PASS: the model can fit two batches" if loss.item() < 0.1 else
-      "FAIL: training loss stayed above 0.1; work through 'Reading the week-2 check' in the plan")
+      "FAIL: training loss stayed above 0.1; work through 'Reading the teacher check' in the plan")

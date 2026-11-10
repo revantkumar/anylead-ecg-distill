@@ -1,4 +1,4 @@
-"""The lead-reduction gap figure (plan: Weeks 2-3; redrawn with all seeds in week 6).
+"""The lead-reduction gap figure (plan: Experiments, E1 and E2).
 
     python src/plot_gap.py              # fold 10, seed 0: E1_s0 for 12 leads, E2_L1_s0, E2_L2_s0, E2_L3_s0
     python src/plot_gap.py --fold 9     # the same on the validation fold

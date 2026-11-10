@@ -25,9 +25,7 @@ src/
   plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2)
 ```
 
-Week 4 adds the patient bootstrap to `evaluate.py`, and `cache_teacher.py`.
-
-## Week 1 on a Mac
+## Setup and checks on a Mac
 
 Run these in Terminal from the repo folder (`cd ~/GitRepos/anylead-ecg-distill`).
 
@@ -83,7 +81,7 @@ python src/train.py --run test_teacher --kind teacher --epochs 2 --n_train 512
 The Mac's GPU (PyTorch's `mps` device) is used automatically: about 10 seconds per teacher epoch and
 15 per any-lead epoch.
 
-## Weeks 2–3: teacher, specialists and the milestone
+## Teacher and specialists (E1 and E2)
 
 **1. Train E1 and E2 seed 0** (about 25 minutes on the Mac; `caffeinate -i` keeps it awake)
 
@@ -111,7 +109,8 @@ python src/plot_gap.py                                      # saves figures/gap_
 ## Naming runs
 
 `<experiment>_<lead set or setting>_s<seed>`, for example `E1_s0`, `E2_L2_s1`, `E2_L1_lr0.03_s0`,
-`E3_a0.7_T2_s0`, `E5_s1`. Copy each sweep winner's folder to `E2_L1_s0` or `E3_s0`.
+`E3_a0.7_T2_s0`, `E5_s1`. Each sweep winner's folder is copied to `E2_L1_s0` or `E3_s0`
+(`evaluate.py --pick` does this).
 
 ## Credits
 
