@@ -21,9 +21,11 @@ src/
   losses.py         distill_loss (python src/losses.py runs the plan's checks)
   train.py          one script for every run: teacher, specialist, distilled, any-lead
   smoke.py          two-batch smoke test
+  evaluate.py       macro-AUC, per-class AUC and AP from saved predictions; picks sweep winners
+  plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2)
 ```
 
-Week 3 and 4 add `evaluate.py` (metrics and the patient bootstrap) and `cache_teacher.py`.
+Week 4 adds the patient bootstrap to `evaluate.py`, and `cache_teacher.py`.
 
 ## Week 1 on a Mac
 
@@ -78,7 +80,33 @@ python src/smoke.py                 # should end with PASS
 python src/train.py --run test_teacher --kind teacher --epochs 2 --n_train 512
 ```
 
-The Mac's GPU (PyTorch's `mps` device) is used automatically. The real runs (E1 onward) go on AWS.
+The Mac's GPU (PyTorch's `mps` device) is used automatically: about 10 seconds per teacher epoch and
+15 per any-lead epoch.
+
+## Weeks 2–3: teacher, specialists and the milestone
+
+**1. Train E1 and E2 seed 0** (about 25 minutes on the Mac; `caffeinate -i` keeps it awake)
+
+```bash
+caffeinate -i sh -c '
+python src/train.py --run E1_s0 --kind teacher --seed 0;
+for lr in 0.003 0.01 0.03; do python src/train.py --run E2_L1_lr${lr}_s0 --kind specialist --lead_set L1 --max_lr $lr --seed 0; done;
+python src/train.py --run E2_L2_s0 --kind specialist --lead_set L2 --seed 0;
+python src/train.py --run E2_L3_s0 --kind specialist --lead_set L3 --seed 0'
+```
+
+**2. Pick the L1 learning rate** by fold-9 macro-AUC (never fold 10); the winner is copied to `E2_L1_s0`
+
+```bash
+python src/evaluate.py --pick E2_L1_lr0.003_s0 E2_L1_lr0.01_s0 E2_L1_lr0.03_s0 --as E2_L1_s0
+```
+
+**3. Score on fold 9, then draw the gap figure on fold 10** (finished runs only)
+
+```bash
+python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0    # E1 should reach about 0.91 or more
+python src/plot_gap.py                                      # saves figures/gap_fold10_s0.png and .csv
+```
 
 ## Naming runs
 
