@@ -1,6 +1,5 @@
-# anylead-ecg-distill
+# From Smartwatch to Hospital ECG: Distilling a 12-Lead Teacher into One Classifier for Four Lead Sets
 
-**From Smartwatch to Hospital ECG: Distilling a 12-Lead Teacher into One Classifier for Four Lead Sets**
 Stanford CS230 (Fall 2026) project by Revant Kumar and Praphull Kumar.
 
 One ECG classifier for four lead sets (lead I; I + II; I + II + V2; all 12), trained on PTB-XL v1.0.3
