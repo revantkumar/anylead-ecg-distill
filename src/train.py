@@ -34,7 +34,7 @@ p.add_argument("--data", default="data")
 p.add_argument("--results", default="results")
 p.add_argument("--run", required=True, help="e.g. E1_s0, E2_L2_s1, E3_a0.7_T2_s0, E5_s1")
 p.add_argument("--kind", choices=["teacher", "specialist", "anylead", "anylead_nomask"], required=True)
-p.add_argument("--lead_set", default="L12", choices=list(LEAD_SETS), help="for specialists")
+p.add_argument("--lead_set", default=None, choices=list(LEAD_SETS), help="required for specialists")
 p.add_argument("--alpha", type=float, default=0.0, help="weight on the teacher term; 0 = labels only")
 p.add_argument("--T", type=float, default=1.0, help="temperature")
 p.add_argument("--teacher_logits", default=None, help="data/teacher_logits_s0.npy, needed when alpha > 0")
@@ -47,6 +47,8 @@ p.add_argument("--resume", action="store_true", help="continue from results/<run
 a = p.parse_args()
 if a.alpha > 0 and not a.teacher_logits:
     raise SystemExit("--alpha > 0 needs --teacher_logits")
+if a.kind == "specialist" and a.lead_set is None:
+    raise SystemExit("--kind specialist needs --lead_set (L1, L2, L3 or L12)")
 
 # Seeds: Python's random (lead masks), NumPy and PyTorch
 random.seed(a.seed)
@@ -55,7 +57,8 @@ torch.manual_seed(a.seed)
 device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 out = os.path.join(a.results, a.run)
 os.makedirs(out, exist_ok=True)
-json.dump(vars(a) | {"device": device}, open(f"{out}/config.json", "w"), indent=1)
+json.dump(vars(a) | {"device": device, "torch": torch.__version__, "numpy": np.__version__},
+          open(f"{out}/config.json", "w"), indent=1)
 print(f"run {a.run} on {device}")
 
 meta = pd.read_csv(f"{a.data}/meta.csv")
@@ -71,7 +74,11 @@ model = resnet1d_wang(12 if a.kind in ("teacher", "anylead_nomask") else 24).to(
 optimizer = torch.optim.AdamW(model.parameters(), lr=a.max_lr, betas=(0.9, 0.99), weight_decay=0.01)
 scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=a.max_lr, epochs=a.epochs,
                                                 steps_per_epoch=len(train_loader))   # stepped once per batch
-teacher_logits = torch.from_numpy(np.load(a.teacher_logits)).to(device) if a.alpha > 0 else None
+teacher_logits = None
+if a.alpha > 0:
+    teacher_logits = torch.from_numpy(np.load(a.teacher_logits)).to(device)
+    if tuple(teacher_logits.shape) != (len(meta), len(CLASSES)):   # one row per meta.csv row (cache_teacher.py)
+        raise SystemExit(f"{a.teacher_logits} has shape {tuple(teacher_logits.shape)}, expected ({len(meta)}, {len(CLASSES)})")
 eval_sets = {"teacher": ["L12"], "specialist": [a.lead_set]}.get(a.kind, list(LEAD_SETS))
 
 
@@ -80,7 +87,7 @@ def make_input(x, set_name=None):
     if a.kind == "teacher":
         return x
     if set_name is None and a.kind.startswith("anylead"):
-        m = random_masks(x.size(0), x.device)
+        m = random_masks(x.size(0)).to(x.device)   # built on the CPU, then moved: faster on the Mac GPU
     else:
         m = fixed_mask(set_name or a.lead_set, x.size(0), x.device)
     return x * m[:, :, None] if a.kind == "anylead_nomask" else student_input(x, m)
