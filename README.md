@@ -19,6 +19,7 @@ src/
   datasets.py       dataset and lead masks (python src/datasets.py data checks the masks)
   losses.py         distill_loss (python src/losses.py runs the plan's checks)
   train.py          one script for every run: teacher, specialist, distilled, any-lead
+  cache_teacher.py  the frozen teacher's logits for every record, read by every distilled run
   smoke.py          two-batch smoke test
   evaluate.py       macro-AUC, per-class AUC and AP from saved predictions; picks sweep winners
   plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2)
@@ -104,6 +105,27 @@ python src/evaluate.py --pick E2_L1_lr0.003_s0 E2_L1_lr0.01_s0 E2_L1_lr0.03_s0 -
 python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0    # E1 should reach about 0.91 or more
 python src/plot_gap.py                                      # saves figures/gap_fold10_s0.png and .csv
 ```
+
+## Distillation check
+
+**1. Cache the teacher's logits** (under a minute). It should end with PASS.
+
+```bash
+python src/cache_teacher.py         # saves data/teacher_logits_s0.npy from E1_s0
+```
+
+It also prints how confident the teacher is on its training folds 1 to 8 compared with fold 9.
+
+**2. Two-epoch test of a distilled 1-lead run** (under a minute), then delete it
+
+```bash
+python src/train.py --run test_distill --kind specialist --lead_set L1 --alpha 0.7 --T 2 --teacher_logits data/teacher_logits_s0.npy --epochs 2
+rm -r results/test_distill
+```
+
+Each epoch line should show `"kl"` as a number, not `null`, and it should fall from epoch 0 to
+epoch 1. With the teacher on, the loss stays well above 0, because the teacher term includes the
+teacher's own uncertainty. Watch `"kl"` instead.
 
 ## Naming runs
 
