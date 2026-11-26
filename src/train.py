@@ -1,22 +1,29 @@
 """One training script for every run (plan: Models and training settings, train.py task).
 
-    teacher (E1):     python src/train.py --run E1_s0 --kind teacher --seed 0
-    specialist (E2):  python src/train.py --run E2_L2_s0 --kind specialist --lead_set L2 --seed 0
-    L1 sweep run:     python src/train.py --run E2_L1_lr0.03_s0 --kind specialist --lead_set L1 --max_lr 0.03
+    teacher (E1):      python src/train.py --run E1_lr0.03_wd0.1_s0 --kind teacher --max_lr 0.03 --weight_decay 0.1
+    specialist (E2):   python src/train.py --run E2_L2_lr0.01_wd0.01_s0 --kind specialist --lead_set L2
     distilled L1 (E3): ... --kind specialist --lead_set L1 --alpha 0.7 --T 2 --teacher_logits data/teacher_logits_s0.npy
-    any-lead (E4/E5): ... --kind anylead [--alpha ... --T ... --teacher_logits ...] --epochs 80
-    no-mask (E6):     ... --kind anylead_nomask --alpha ... --T ... --teacher_logits ...
+    any-lead (E4/E5):  ... --kind anylead [--alpha ... --T ... --teacher_logits ...] --epochs 80
+    no-mask (E6):      ... --kind anylead_nomask --alpha ... --T ... --teacher_logits ...
+    a tuned setting:   ... $(python src/evaluate.py --flags E2_L1_s0)   # its learning rate, weight decay, epochs (and alpha, T)
 
 Quick test on 512 training records: add --n_train 512 --epochs 2.
 Each run writes results/<run>/: config.json, history.json, best.pt, last.pt (for --resume),
 and fold9_<set>_logits.npy and fold10_<set>_logits.npy for each lead set it is scored on,
 float32 (records in that fold, 5), rows in meta.csv order. Fold 10 is only scored at the end,
 with the best fold-9 checkpoint.
+
+Safety checks: a run folder that already holds a run is never trained over by accident (add --resume
+to continue it, or --overwrite to train it again from scratch). Student seed s learns from teacher seed s,
+so --seed must match the _s<seed> of --teacher_logits, and the cached logits must come from the current
+results/E1_s<seed> (cache_teacher.py records which checkpoint it used).
 """
 import argparse
+import hashlib
 import json
 import os
 import random
+import re
 import time
 
 import numpy as np
@@ -38,26 +45,66 @@ p.add_argument("--lead_set", default=None, choices=list(LEAD_SETS), help="requir
 p.add_argument("--alpha", type=float, default=0.0, help="weight on the teacher term; 0 = labels only")
 p.add_argument("--T", type=float, default=1.0, help="temperature")
 p.add_argument("--teacher_logits", default=None, help="data/teacher_logits_s0.npy, needed when alpha > 0")
-p.add_argument("--max_lr", type=float, default=0.01)
+p.add_argument("--max_lr", type=float, default=0.01, help="peak learning rate of the one-cycle schedule")
+p.add_argument("--weight_decay", type=float, default=0.01, help="AdamW weight decay (0.01 in the benchmark)")
 p.add_argument("--epochs", type=int, default=20)
 p.add_argument("--bs", type=int, default=128)
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--n_train", type=int, default=0, help="quick test: use only this many training records")
 p.add_argument("--resume", action="store_true", help="continue from results/<run>/last.pt")
+p.add_argument("--overwrite", action="store_true", help="train again in a folder that already holds a run")
 a = p.parse_args()
 if a.alpha > 0 and not a.teacher_logits:
     raise SystemExit("--alpha > 0 needs --teacher_logits")
 if a.kind == "specialist" and a.lead_set is None:
     raise SystemExit("--kind specialist needs --lead_set (L1, L2, L3 or L12)")
+if a.resume and a.overwrite:
+    raise SystemExit("choose --resume or --overwrite, not both")
+
+
+def file_sha1(path):
+    with open(path, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()
+
+
+# Student seed s learns from teacher seed s, and only from logits cached from the current teacher
+teacher_source = None
+if a.alpha > 0:
+    m = re.search(r"_s(\d+)\.npy$", os.path.basename(a.teacher_logits))
+    if m is None or int(m.group(1)) != a.seed:
+        raise SystemExit(f"--seed {a.seed} with {a.teacher_logits}: student seed s learns from teacher seed s, "
+                         f"so use {a.data}/teacher_logits_s{a.seed}.npy")
+    sidecar = a.teacher_logits[:-len(".npy")] + ".json"
+    if not os.path.exists(sidecar):
+        raise SystemExit(f"{sidecar} is missing, so it is not known which teacher made {a.teacher_logits}. "
+                         f"Run python src/cache_teacher.py --seed {a.seed} again.")
+    teacher_source = json.load(open(sidecar))
+    ckpt = os.path.join(a.results, teacher_source["teacher_run"], "best.pt")
+    if not os.path.exists(ckpt) or file_sha1(ckpt) != teacher_source["best_pt_sha1"]:
+        raise SystemExit(f"{a.teacher_logits} was cached from an earlier {teacher_source['teacher_run']}. "
+                         f"Run python src/cache_teacher.py --seed {a.seed} again.")
+
+# Never train over a finished or half-finished run by accident
+out = os.path.join(a.results, a.run)
+earlier = [f for f in ("best.pt", "last.pt", "history.json") if os.path.exists(os.path.join(out, f))]
+if earlier and not (a.resume or a.overwrite):
+    raise SystemExit(f"{out} already holds a run ({', '.join(earlier)}). Skipping it: use another --run name, "
+                     "--resume to continue it, or --overwrite to train it again from scratch.")
+if a.overwrite and os.path.exists(os.path.join(out, "picked.json")):
+    raise SystemExit(f"{out} is a copy made by evaluate.py --pick. Pick again instead of training over it.")
+if a.overwrite and os.path.isdir(out):
+    for f in os.listdir(out):                       # drop the old run's outputs so none can be mistaken for new
+        if f.endswith((".pt", ".npy")) or f == "history.json":
+            os.remove(os.path.join(out, f))
 
 # Seeds: Python's random (lead masks), NumPy and PyTorch
 random.seed(a.seed)
 np.random.seed(a.seed)
 torch.manual_seed(a.seed)
 device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
-out = os.path.join(a.results, a.run)
 os.makedirs(out, exist_ok=True)
-json.dump(vars(a) | {"device": device, "torch": torch.__version__, "numpy": np.__version__},
+json.dump(vars(a) | {"device": device, "torch": torch.__version__, "numpy": np.__version__,
+                     "teacher_source": teacher_source},
           open(f"{out}/config.json", "w"), indent=1)
 print(f"run {a.run} on {device}")
 
@@ -71,7 +118,7 @@ train_loader = DataLoader(ECGRows(a.data, train_rows), batch_size=a.bs, shuffle=
 eval_loaders = {f: DataLoader(ECGRows(a.data, np.where(fold == f)[0]), batch_size=256) for f in (9, 10)}
 
 model = resnet1d_wang(12 if a.kind in ("teacher", "anylead_nomask") else 24).to(device)
-optimizer = torch.optim.AdamW(model.parameters(), lr=a.max_lr, betas=(0.9, 0.99), weight_decay=0.01)
+optimizer = torch.optim.AdamW(model.parameters(), lr=a.max_lr, betas=(0.9, 0.99), weight_decay=a.weight_decay)
 scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=a.max_lr, epochs=a.epochs,
                                                 steps_per_epoch=len(train_loader))   # stepped once per batch
 teacher_logits = None

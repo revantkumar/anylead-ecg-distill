@@ -9,8 +9,12 @@ train.py's teacher_logits[idx] expects. There is no cropping or augmentation, so
 
 Checks: the fold-9 and fold-10 rows must match the logits train.py saved for the same run. It also
 prints how confident the teacher is on its own training folds (1-8) compared with fold 9.
+It writes data/teacher_logits_s<seed>.json next to the logits, naming the teacher run, its setting and
+a fingerprint of its best.pt, so train.py can refuse logits cached from an earlier teacher.
 """
 import argparse
+import hashlib
+import json
 import os
 
 import numpy as np
@@ -49,7 +53,15 @@ with torch.no_grad():
     for x, _, rows in loader:
         z[rows.numpy()] = model(x.to(device)).cpu().numpy()
 np.save(out, z)
-print(f"{run} on {device}: saved {out} {z.shape} float32")
+cfg = json.load(open(os.path.join(a.results, run, "config.json")))
+picked = os.path.join(a.results, run, "picked.json")
+source = {"teacher_run": run,
+          "picked_from": json.load(open(picked))["picked_from"] if os.path.exists(picked) else None,
+          "max_lr": cfg.get("max_lr"), "weight_decay": cfg.get("weight_decay", 0.01), "epochs": cfg.get("epochs"),
+          "best_pt_sha1": hashlib.sha1(open(ckpt, "rb").read()).hexdigest()}
+json.dump(source, open(out[:-len(".npy")] + ".json", "w"), indent=1)
+print(f"{run} on {device}: saved {out} {z.shape} float32 (teacher setting: max_lr {source['max_lr']}, "
+      f"weight_decay {source['weight_decay']})")
 
 
 def check(ok, text):

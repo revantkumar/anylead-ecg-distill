@@ -19,9 +19,9 @@ src/
   datasets.py       dataset and lead masks (python src/datasets.py data checks the masks)
   losses.py         distill_loss (python src/losses.py runs the plan's checks)
   train.py          one script for every run: teacher, specialist, distilled, any-lead
-  cache_teacher.py  the frozen teacher's logits for every record, read by every distilled run
+  cache_teacher.py  the frozen teacher's logits for every record, one file per teacher seed
   smoke.py          two-batch smoke test
-  evaluate.py       macro-AUC, per-class AUC and AP from saved predictions; picks sweep winners
+  evaluate.py       scores saved predictions, picks tuning winners, runs the paired bootstrap
   plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2)
 ```
 
@@ -79,9 +79,9 @@ python src/train.py --run test_teacher --kind teacher --epochs 2 --n_train 512
 ```
 
 The Mac's GPU (PyTorch's `mps` device) is used automatically: about 10 seconds per teacher epoch and
-15 per any-lead epoch.
+11 to 12 per any-lead epoch.
 
-## Teacher and specialists (E1 and E2)
+## First runs: teacher and specialists (E1 and E2)
 
 **1. Train E1 and E2 seed 0** (about 25 minutes on the Mac; `caffeinate -i` keeps it awake)
 
@@ -127,11 +127,141 @@ Each epoch line should show `"kl"` as a number, not `null`, and it should fall f
 epoch 1. With the teacher on, the loss stays well above 0, because the teacher term includes the
 teacher's own uncertainty. Watch `"kl"` instead.
 
+## Tuning and final runs
+
+Every model tries nine settings on seed 0 and keeps the one with the best fold-9 macro-AUC (never
+fold 10). The winner is copied to the seed-0 name, and seeds 1 and 2 train at the same setting.
+Label-only models (E1, E2, E4) try learning rates 0.003, 0.01 and 0.03 with weight decays 0.001,
+0.01 and 0.1. Models with the teacher (E3, E5) keep the setting of their label-only version (the L1
+specialist, E4) and try alpha 0.5, 0.7 and 0.9 with T 1, 2 and 4. Student seed s learns from teacher
+seed s. The any-lead models train for 80 epochs, all others for 20.
+
+`train.py` skips any run whose folder already holds a run, so a block can be started again after a
+crash and only the missing runs train. Lines saying `already holds a run ... Skipping it` are
+expected. A run that stopped partway is continued with `--resume` on its own line. `train.py` also
+refuses a student seed that does not match its teacher seed, and logits cached from an earlier teacher.
+
+**0. Keep the first runs as tuning candidates** (seconds, once). They used learning rate 0.01 and
+weight decay 0.01 (the L1 specialist also 0.003 and 0.03), so they count as those settings. The copies
+of teacher seeds 1 and 2 keep them safe in case the teacher's setting changes.
+
+```bash
+cp -R results/E1_s0 results/E1_lr0.01_wd0.01_s0
+cp -R results/E1_s1 results/E1_lr0.01_wd0.01_s1
+cp -R results/E1_s2 results/E1_lr0.01_wd0.01_s2
+for lr in 0.003 0.01 0.03; do cp -R results/E2_L1_lr${lr}_s0 results/E2_L1_lr${lr}_wd0.01_s0; done
+cp -R results/E2_L2_s0 results/E2_L2_lr0.01_wd0.01_s0
+cp -R results/E2_L3_s0 results/E2_L3_lr0.01_wd0.01_s0
+```
+
+**1. Teacher and specialists, E1 and E2** (about 2.5 hours). The teacher goes first, since every
+distilled run needs its cached logits. If the benchmark setting (learning rate 0.01, weight decay
+0.01) wins for the teacher, seeds 1 and 2 already exist; otherwise they train again at the winner.
+Each `cache_teacher.py` line should end with PASS.
+
+```bash
+caffeinate -i sh -c '
+for lr in 0.003 0.01 0.03; do for wd in 0.001 0.01 0.1; do
+  python src/train.py --run E1_lr${lr}_wd${wd}_s0 --kind teacher --seed 0 --max_lr $lr --weight_decay $wd;
+done; done;
+python src/evaluate.py --pick "E1_lr*_wd*_s0" --as E1_s0 --replace;
+F=$(python src/evaluate.py --flags E1_s0);
+if [ "$F" != "--max_lr 0.01 --weight_decay 0.01 --epochs 20" ]; then
+  for s in 1 2; do python src/train.py --run E1_s$s --kind teacher --seed $s $F --overwrite; done;
+fi;
+for s in 0 1 2; do python src/cache_teacher.py --seed $s; done;
+for S in L1 L2 L3; do
+  for lr in 0.003 0.01 0.03; do for wd in 0.001 0.01 0.1; do
+    python src/train.py --run E2_${S}_lr${lr}_wd${wd}_s0 --kind specialist --lead_set $S --seed 0 --max_lr $lr --weight_decay $wd;
+  done; done;
+  python src/evaluate.py --pick "E2_${S}_lr*_wd*_s0" --as E2_${S}_s0 --replace;
+  F=$(python src/evaluate.py --flags E2_${S}_s0);
+  for s in 1 2; do python src/train.py --run E2_${S}_s$s --kind specialist --lead_set $S --seed $s $F; done;
+done'
+```
+
+**2. Distilled 1-lead student, E3** (about 45 minutes), at the L1 specialist's setting.
+
+```bash
+caffeinate -i sh -c '
+F=$(python src/evaluate.py --flags E2_L1_s0);
+for al in 0.5 0.7 0.9; do for T in 1 2 4; do
+  python src/train.py --run E3_a${al}_T${T}_s0 --kind specialist --lead_set L1 --seed 0 $F --alpha $al --T $T --teacher_logits data/teacher_logits_s0.npy;
+done; done;
+python src/evaluate.py --pick "E3_a*_T*_s0" --as E3_s0;
+F=$(python src/evaluate.py --flags E3_s0);
+for s in 1 2; do python src/train.py --run E3_s$s --kind specialist --lead_set L1 --seed $s $F --teacher_logits data/teacher_logits_s$s.npy; done'
+```
+
+**3. Any-lead models, E4 and then E5** (about 6 hours). First train one E4 setting and check that 80
+epochs are enough:
+
+```bash
+caffeinate -i python src/train.py --run E4_lr0.01_wd0.01_s0 --kind anylead --seed 0 --max_lr 0.01 --weight_decay 0.01 --epochs 80
+python src/evaluate.py --curve E4_lr0.01_wd0.01_s0
+```
+
+The last two lines should say `flat` for the mean and for L1. If either says `still rising`, stop
+here and agree on a larger epoch count for E4, E5 and E6 before going on. Otherwise run the rest:
+
+```bash
+caffeinate -i sh -c '
+for lr in 0.003 0.01 0.03; do for wd in 0.001 0.01 0.1; do
+  python src/train.py --run E4_lr${lr}_wd${wd}_s0 --kind anylead --seed 0 --max_lr $lr --weight_decay $wd --epochs 80;
+done; done;
+python src/evaluate.py --pick "E4_lr*_wd*_s0" --as E4_s0;
+F=$(python src/evaluate.py --flags E4_s0);
+for s in 1 2; do python src/train.py --run E4_s$s --kind anylead --seed $s $F; done;
+for al in 0.5 0.7 0.9; do for T in 1 2 4; do
+  python src/train.py --run E5_a${al}_T${T}_s0 --kind anylead --seed 0 $F --alpha $al --T $T --teacher_logits data/teacher_logits_s0.npy;
+done; done;
+python src/evaluate.py --pick "E5_a*_T*_s0" --as E5_s0;
+F=$(python src/evaluate.py --flags E5_s0);
+for s in 1 2; do python src/train.py --run E5_s$s --kind anylead --seed $s $F --teacher_logits data/teacher_logits_s$s.npy; done'
+```
+
+**4. Mask ablation, E6** (about 16 minutes): E5's setting without the mask channels.
+
+```bash
+caffeinate -i python src/train.py --run E6_s0 --kind anylead_nomask --seed 0 $(python src/evaluate.py --flags E5_s0) --teacher_logits data/teacher_logits_s0.npy
+```
+
+**5. Test the hypotheses on fold 10** (a few minutes), only once every run above has finished. Each
+`--bootstrap` line prints the difference with its 95% interval and adds a row to
+`results/bootstrap_fold10.csv`. The first line scores every final run. Then come H1 (the distilled
+student against the L1 specialist), H2 (the any-lead model with the teacher against each specialist
+and the teacher, margin −0.01), H3 (the teacher's effect on MI with lead I) and the mask ablation.
+
+```bash
+python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0 --fold 10
+python src/evaluate.py --bootstrap E3 E2_L1 --set L1 --fold 10
+for S in L1 L2 L3; do python src/evaluate.py --bootstrap E5 E2_$S --set $S --margin -0.01 --fold 10; done
+python src/evaluate.py --bootstrap E5 E1 --set L12 --margin -0.01 --fold 10
+python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI --fold 10
+for S in L1 L2 L3 L12; do python src/evaluate.py --bootstrap E5 E6 --set $S --seeds 0 --fold 10; done
+```
+
+The MI types: inferior MI (IMI) should improve when lead II is added, and anteroseptal MI (ASMI)
+when V2 is added. For the specialists and for each any-lead model:
+
+```bash
+python src/evaluate.py --bootstrap E2_L2 E2_L1 --set L2 --set_b L1 --metric IMI --fold 10
+python src/evaluate.py --bootstrap E2_L3 E2_L2 --set L3 --set_b L2 --metric ASMI --fold 10
+for M in E4 E5; do
+  python src/evaluate.py --bootstrap $M $M --set L2 --set_b L1 --metric IMI --fold 10
+  python src/evaluate.py --bootstrap $M $M --set L3 --set_b L2 --metric ASMI --fold 10
+done
+```
+
+One model's own interval, for the main table: `python src/evaluate.py --bootstrap E5 --set L1 --fold 10`.
+
 ## Naming runs
 
-`<experiment>_<lead set or setting>_s<seed>`, for example `E1_s0`, `E2_L2_s1`, `E2_L1_lr0.03_s0`,
-`E3_a0.7_T2_s0`, `E5_s1`. Each sweep winner's folder is copied to `E2_L1_s0` or `E3_s0`
-(`evaluate.py --pick` does this).
+`<experiment>_<lead set or setting>_s<seed>`. Tuning runs carry their setting, for example
+`E1_lr0.03_wd0.1_s0`, `E2_L2_lr0.003_wd0.001_s0`, `E3_a0.7_T2_s0`, `E4_lr0.01_wd0.01_s0` and
+`E5_a0.9_T4_s0`. `evaluate.py --pick` copies each winner to the seed-0 name (`E1_s0`, `E2_L2_s0`,
+`E3_s0`, `E4_s0`, `E5_s0`) and writes `picked.json` there with every candidate's score. Seeds 1 and 2
+use the plain names, such as `E2_L2_s1` and `E5_s2`.
 
 ## Credits
 
