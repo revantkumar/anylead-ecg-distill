@@ -1,0 +1,11 @@
+rank,ecg_id,mi_code_and_likelihood,tag,evidence,E5_mi_probability_with_more_leads
+1,11477,IMI 15,weak label,No inferior Q waves; one premature beat; the report mentions only that and a normal axis,"0.17 with lead II, 0.05 with all 12"
+2,2627,IMI 80,location,"Deep Q waves in III, small q in aVF; the report names Q waves in II, III and aVF",0.71 with lead II
+3,16712,IMI 15,weak label,"QS in III only, with left axis deviation; II and aVF look normal; the report calls the infarct possible",0.03 with every lead set; teacher 0.03
+4,175,IMI 15,location,"QS in III, small notched complexes in aVF; the report says inferior infarct probably old","0.48 with lead II, 0.53 with all 12"
+5,15207,AMI 15,weak label,V1 to V3 look normal with upright T waves; the report notes only abnormal T waves in the anterior leads,0.18 with V2
+6,11799,IMI 15,weak label,"Small q waves in III and aVF, II normal; the report calls the damage possible",0.05 to 0.10
+7,63,ASMI 15,location (label also weak),"QS in V1 and V2 at age 30, noise noted in I to V1; the report says damage cannot be ruled out",0.41 once V2 is added
+8,5386,IMI 50,location,"Deep Q waves in III, small q in aVF; the report says inferior infarct probably old",0.83 with lead II
+9,3579,IMI 50,hard even with 12 leads,Only small q waves in III and aVF,0.07 with lead II; teacher 0.03
+10,19402,IMI 100,hard even with 12 leads,"Narrow q waves before tall R waves in II, III and aVF",0.17 to 0.23; teacher 0.15

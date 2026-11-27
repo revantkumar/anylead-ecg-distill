@@ -299,6 +299,10 @@ the report, name the case, choose a few seconds and mark what you see, as lead, 
 text, for example
 `python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "aVF:1.37:q wave"`.
 
+`figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
+the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,
+so `mi_cases.py` never overwrites it.
+
 ## Naming runs
 
 `<experiment>_<lead set or setting>_s<seed>`. Tuning runs carry their setting, for example
