@@ -23,7 +23,11 @@ src/
   cache_teacher.py  the frozen teacher's logits for every record, one file per teacher seed
   smoke.py          two-batch smoke test
   evaluate.py       scores saved predictions, picks tuning winners, runs the paired bootstrap
-  plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2)
+  plot_gap.py       the milestone's lead-reduction gap figure (fold 10, E1 and E2, one seed)
+  plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
+  mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
+  plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
+  bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
 ```
 
 ## Setup and checks on a Mac
@@ -254,7 +258,46 @@ for M in E4 E5; do
 done
 ```
 
-One model's own interval, for the main table: `python src/evaluate.py --bootstrap E5 --set L1 --fold 10`.
+Each model's own interval on each lead set, for the main table:
+
+```bash
+python src/evaluate.py --bootstrap E1 --set L12 --fold 10
+for S in L1 L2 L3; do python src/evaluate.py --bootstrap E2_$S --set $S --fold 10; done
+python src/evaluate.py --bootstrap E3 --set L1 --fold 10
+for M in E4 E5; do for S in L1 L2 L3 L12; do python src/evaluate.py --bootstrap $M --set $S --fold 10; done; done
+for S in L1 L2 L3 L12; do python src/evaluate.py --bootstrap E6 --set $S --seeds 0 --fold 10; done
+```
+
+Reference and exploratory tests (a few minutes): E4 against the separate models, reported the same
+way as E5 for reference, and the teacher's effect on the any-lead model (E5 minus E4) on every lead
+set and class, which is exploratory. MI on lead I is H3 and is already in the table.
+
+```bash
+for S in L1 L2 L3; do python src/evaluate.py --bootstrap E4 E2_$S --set $S --margin -0.01 --fold 10; done
+python src/evaluate.py --bootstrap E4 E1 --set L12 --margin -0.01 --fold 10
+for S in L1 L2 L3 L12; do
+  python src/evaluate.py --bootstrap E5 E4 --set $S --fold 10
+  for C in NORM MI STTC CD HYP; do
+    [ "$S$C" = "L1MI" ] || python src/evaluate.py --bootstrap E5 E4 --set $S --metric $C --fold 10
+  done
+done
+```
+
+## Figures, tables and error analysis
+
+Run these after step 5; they read the frozen results and change nothing.
+
+```bash
+python src/plot_results.py             # main figure, results and test tables, AP on lead I, MI by location, training curves
+python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
+python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
+python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagnostic (about 2 minutes)
+```
+
+`mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip for
+the report, name the case, choose a few seconds and mark what you see, as lead, time in seconds and
+text, for example
+`python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "aVF:1.37:q wave"`.
 
 ## Naming runs
 
