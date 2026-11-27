@@ -51,7 +51,7 @@ def find_raw(path):
 
 def check(name, value):
     ok = EXPECTED.get(name) == value
-    print(f"  {'OK      ' if ok else 'MISMATCH'} {name}: {value:,}" + ("" if ok else f" (plan says {EXPECTED[name]:,})"))
+    print(f"  {'OK      ' if ok else 'MISMATCH'} {name}: {value:,}" + ("" if ok else f" (expected {EXPECTED[name]:,})"))
     return ok
 
 
@@ -76,7 +76,7 @@ def main():
     drop = (n_classes == 0).values
     fold = db.strat_fold.values
     keep = db[~drop]
-    print("Checks against the plan:")
+    print("Checks against the expected counts:")
     results = [
         check("all ECGs", len(db)), check("patients", db.patient_id.nunique()),
         check("dropped (no class)", int(drop.sum())),
@@ -111,7 +111,7 @@ def main():
     json.dump({"per_class": {c: int(meta[c].sum()) for c in CLASSES}, "classes_per_ecg": hist},
               open(os.path.join(a.out, "label_counts.json"), "w"), indent=1)
     if not all(results):
-        print("Some counts differ from the plan. Check the label step before going on.")
+        print("Some counts differ from the expected ones. Check the label step before going on.")
 
     # 4. Signals: read the 100 Hz files once, cast to float32, never re-read
     n = len(meta)

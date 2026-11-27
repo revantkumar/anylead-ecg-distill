@@ -24,7 +24,7 @@ src/
   cache_teacher.py  the frozen teacher's logits for every record, one file per teacher seed
   smoke.py          two-batch smoke test
   evaluate.py       scores saved predictions, picks tuning winners, runs the paired bootstrap
-  plot_gap.py       the milestone's lead-reduction gap figure (fold 10, E1 and E2, one seed)
+  plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2, seed 0; first drawn for the milestone)
   plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
@@ -34,7 +34,9 @@ src/
 
 ## Setup and checks on a Mac
 
-Run these in Terminal from the repo folder (`cd ~/GitRepos/anylead-ecg-distill`).
+Run these in Terminal from the repo folder. The code uses an NVIDIA GPU (CUDA) if there is one, then
+the Mac's GPU (`mps`), then the CPU, so the commands also work on Linux; only `caffeinate`, which keeps
+a Mac awake, is Mac-only.
 
 **1. Python environment.** Use Python 3.13 (the version the code was tested on; 3.12 and 3.14 also
 work). Python 3.15 does not work: PyTorch 2.14.1 has no build for it. PyTorch's Mac build also needs
@@ -83,6 +85,7 @@ python src/datasets.py data         # L1 input nonzero only in channels 0 and 12
 ```bash
 python src/smoke.py                 # should end with PASS
 python src/train.py --run test_teacher --kind teacher --epochs 2 --n_train 512
+rm -r results/test_teacher          # a check only, not one of the results
 ```
 
 The Mac's GPU (PyTorch's `mps` device) is used automatically: about 10 seconds per teacher epoch and
@@ -90,11 +93,12 @@ The Mac's GPU (PyTorch's `mps` device) is used automatically: about 10 seconds p
 
 ## First runs: teacher and specialists (E1 and E2)
 
-**1. Train E1 and E2 seed 0** (about 25 minutes on the Mac; `caffeinate -i` keeps it awake)
+**1. Train the teacher's three seeds and E2 seed 0** (about 35 minutes on the Mac; `caffeinate -i` keeps
+it awake)
 
 ```bash
 caffeinate -i sh -c '
-python src/train.py --run E1_s0 --kind teacher --seed 0;
+for s in 0 1 2; do python src/train.py --run E1_s$s --kind teacher --seed $s; done;
 for lr in 0.003 0.01 0.03; do python src/train.py --run E2_L1_lr${lr}_s0 --kind specialist --lead_set L1 --max_lr $lr --seed 0; done;
 python src/train.py --run E2_L2_s0 --kind specialist --lead_set L2 --seed 0;
 python src/train.py --run E2_L3_s0 --kind specialist --lead_set L3 --seed 0'
@@ -150,7 +154,8 @@ refuses a student seed that does not match its teacher seed, and logits cached f
 
 **0. Keep the first runs as tuning candidates** (seconds, once). They used learning rate 0.01 and
 weight decay 0.01 (the L1 specialist also 0.003 and 0.03), so they count as those settings. The copies
-of teacher seeds 1 and 2 keep them safe in case the teacher's setting changes.
+of teacher seeds 1 and 2 keep them safe in case the teacher's setting changes. Their config.json files
+predate the `--weight_decay` flag, so they do not record it; `train.py` fixed it at 0.01 then.
 
 ```bash
 cp -R results/E1_s0 results/E1_lr0.01_wd0.01_s0
@@ -208,7 +213,8 @@ caffeinate -i python src/train.py --run E4_lr0.01_wd0.01_s0 --kind anylead --see
 python src/evaluate.py --curve E4_lr0.01_wd0.01_s0
 ```
 
-The last two lines should say `flat` for the mean and for L1. If either says `still rising`, stop
+The last two lines should say `flat` or `peaked earlier and fell` for the mean and for L1 (`--curve`
+and history.json count epochs from 0; the figures count from 1). If either says `still rising`, stop
 here and agree on a larger epoch count for E4, E5 and E6 before going on. Otherwise run the rest:
 
 ```bash
@@ -287,20 +293,25 @@ done
 
 ## Figures, tables and error analysis
 
-Run these after step 5; they read the frozen results and change nothing.
+Run these after step 5. They read the frozen predictions: the first rewrites results/scores_fold9.csv
+for the final seed-0 runs, and the rest write to figures/.
 
 ```bash
+python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0   # fold-9 scores, final runs
 python src/plot_results.py             # main figure, result, test and per-class tables, AP on lead I, MI by location, curves
 python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
+python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
+python src/plot_classes.py             # class counts and classes per ECG
 python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagnostic (about 2 minutes)
 ```
 
 `mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip for
 the report, name the case, choose a few seconds and mark what you see, as lead, time in seconds and
-text, for example
-`python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "aVF:1.37:q wave"`.
+text. The report's strip is drawn with
+`python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" --mark "aVF:1.37:q wave"`.
+The files results/log_step*.txt hold the printed output of each step as it ran.
 
 `figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
 the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,

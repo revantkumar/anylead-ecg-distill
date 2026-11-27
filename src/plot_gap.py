@@ -38,6 +38,7 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--data", default="data")
     p.add_argument("--results", default="results")
+    p.add_argument("--out", default="figures")
     a = p.parse_args()
 
     meta_f = labels(a.data, a.fold)
@@ -92,8 +93,8 @@ def main():
         ax.grid(axis="y", color="#e6e5e1", lw=0.8)
         ax.set_axisbelow(True)
     fig.tight_layout()
-    os.makedirs("figures", exist_ok=True)
-    out = f"figures/gap_fold{a.fold}_s{a.seed}"
+    os.makedirs(a.out, exist_ok=True)
+    out = os.path.join(a.out, f"gap_fold{a.fold}_s{a.seed}")
     fig.savefig(out + ".png", dpi=150)
     df.to_csv(out + ".csv", index=False, float_format="%.4f")
 

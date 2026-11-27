@@ -60,11 +60,9 @@ def model_for(key, s):
 
 
 def tex_num(v, digits=4):
-    """A number for LaTeX, with a true minus sign and no -0.000."""
-    s = f"{v:.{digits}f}"
-    if float(s) == 0:
-        s = s.lstrip("-")
-    return s.replace("-", "$-$")
+    """A number for LaTeX, with a true minus sign. A value that rounds to zero keeps its sign, so a lower
+    end just below 0 prints as -0.0000 and one just above as 0.0000."""
+    return f"{v:.{digits}f}".replace("-", "$-$")
 
 
 def style(ax):
@@ -91,6 +89,8 @@ class Tests:
         t = self.t
         hit = t[(t.model_a == a) & (t.set_a == sa) & (t.model_b == b) & (t.set_b == (sb if b else "")) &
                 (t.metric == name) & (t.seeds == seeds)]
+        if margin is not None:                  # the same comparison with another margin is another test
+            hit = hit[(hit.margin - margin).abs() < 1e-9]
         if hit.empty:
             cmd = f"python src/evaluate.py --bootstrap {a}" + (f" {b}" if b else "") + f" --set {sa}"
             cmd += (f" --set_b {sb}" if b and sb != sa else "") + ("" if name == "macro" else f" --metric {name}")
@@ -240,7 +240,6 @@ def curves_figure(results_dir, out):
                 top.plot(ep, v, color=blues[s], lw=2, label=NAMES[SETS.index(s)])
                 top.annotate(NAMES[SETS.index(s)], (ep[-1], v[-1]), xytext=(4, 0), textcoords="offset points",
                              va="center", fontsize=8, color=INK)
-            top.legend(fontsize=8, loc="lower right", frameon=False, ncol=2)
         bottom.plot(ep, [e["loss"] for e in h], color=COLOR["sep"] if col == 0 else blues["L3"], lw=2)
         for ax in (top, bottom):
             ax.axvline(best, color=MUTED, lw=1, ls=(0, (2, 2)))

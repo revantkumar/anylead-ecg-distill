@@ -83,7 +83,8 @@ def main():
             "runs alone on any lead set, at T = 1.", ha="left", va="center", fontsize=7.6, color=QUIET, linespacing=1.35)
 
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(a.out, f"method.{ext}"), dpi=200)
+        fig.savefig(os.path.join(a.out, f"method.{ext}"), dpi=200,   # no build date in the PDF
+                    metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
     print(f"saved {a.out}/method.pdf and {a.out}/method.png")
 

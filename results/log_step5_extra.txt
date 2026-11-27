@@ -293,7 +293,7 @@ Tests (difference [95% interval], lower end above the margin):
   Exploratory   E5 vs E4 on L12, CD AUC                  +0.0045 [+0.0007, +0.0084]  > +0.00: yes
   Exploratory   E5 vs E4 on L12, HYP AUC                 +0.0022 [-0.0029, +0.0078]  > +0.00: no
 
-saved to figures/: results_main.png, results_table.csv/.tex, tests.csv/.tex, ap_L1.png/.csv, mi_location.png/.csv, training_curves.png
+saved to figures/: results_main.png, results_table.csv/.tex, tests.csv/.tex, ap_L1.png/.csv, mi_location.png/.csv, training_curves.png, per_class.csv/.tex
 The 10 fold-10 MI ECGs that E5 seed 0 scores lowest on lead I:
    1. ecg_id 11477  inferior             IMI 15                 E5 p(MI) 0.01 0.17 0.10 0.05  teacher 0.09  noise: none
       report: ventrikulÄre extrasystole(n) sinusrhythmus lagetyp normal
@@ -318,11 +318,11 @@ The 10 fold-10 MI ECGs that E5 seed 0 scores lowest on lead I:
 Noise notes: 2 of these 10, against 26% of all 550 fold-10 MI ECGs
 
 By MI location (fold 10; AUC of the MI output against the ECGs with no MI; flagged = share above a 10% false-alarm threshold set on fold 9; means over 3 seeds):
-  inferior only                                  n=229  lead-I AUC E4 0.699  E5 0.705  difference +0.0064 [-0.0040, +0.0172]  flagged by E5: lead I 25%, I + II 74%, I + II + V2 76%, all 12 77%
-  anterior only                                  n=203  lead-I AUC E4 0.840  E5 0.846  difference +0.0057 [-0.0020, +0.0130]  flagged by E5: lead I 55%, I + II 54%, I + II + V2 79%, all 12 80%
-  inferior and anterior                          n= 96  lead-I AUC E4 0.841  E5 0.858  difference +0.0176 [+0.0049, +0.0328]  flagged by E5: lead I 60%, I + II 82%, I + II + V2 94%, all 12 96%
-  lateral or posterior, no inferior or anterior  n= 13  lead-I AUC E4 0.720  E5 0.699  difference -0.0212 [-0.0556, +0.0142]  flagged by E5: lead I 15%, I + II 28%, I + II + V2 26%, all 12 15%
-  every MI                                       n=550  lead-I AUC E4 0.779  E5 0.786  difference +0.0075 [+0.0009, +0.0144]  flagged by E5: lead I 43%, I + II 66%, I + II + V2 79%, all 12 80%
+  inferior, not anterior     n=231  lead-I AUC E4 0.700  E5 0.706  difference +0.0063 [-0.0040, +0.0170]  flagged by E5: lead I 25%, I + II 74%, I + II + V2 75%, all 12 77%
+  anterior, not inferior     n=210  lead-I AUC E4 0.841  E5 0.847  difference +0.0060 [-0.0014, +0.0136]  flagged by E5: lead I 55%, I + II 53%, I + II + V2 79%, all 12 80%
+  inferior and anterior      n= 96  lead-I AUC E4 0.841  E5 0.858  difference +0.0176 [+0.0049, +0.0328]  flagged by E5: lead I 60%, I + II 82%, I + II + V2 94%, all 12 96%
+  lateral or posterior only  n= 13  lead-I AUC E4 0.720  E5 0.699  difference -0.0212 [-0.0556, +0.0142]  flagged by E5: lead I 15%, I + II 28%, I + II + V2 26%, all 12 15%
+  every MI                   n=550  lead-I AUC E4 0.779  E5 0.786  difference +0.0075 [+0.0009, +0.0144]  flagged by E5: lead I 43%, I + II 66%, I + II + V2 79%, all 12 80%
 
 saved figures/mi_cases.csv, mi_cases.png, mi_by_location.csv and figures/mi_strip_2627.png
 ecg_id 4553: fold 2, age 55, codes {'NORM': 100.0, 'SR': 0.0}, report: sinus rhythm. normal ecg.

@@ -134,7 +134,7 @@ def pick(data_dir, results_dir, names, as_name, replace=False):
         detail = "" if len(sets) == 1 else "  (" + ", ".join(f"{s} {v:.4f}" for s, v in aucs.items()) + ")"
         print(f"  {run}: fold-9 macro-AUC {mean:.4f}{detail}")
     if len(runs) != 9:
-        print(f"  Note: {len(runs)} candidate{'' if len(runs) == 1 else 's'}; the plan gives every model 9 settings.")
+        print(f"  Note: {len(runs)} candidate{'' if len(runs) == 1 else 's'}; every model gets 9 settings.")
     best_auc, best = max(found)
     dest = os.path.join(results_dir, as_name)
     if os.path.exists(dest):
@@ -186,7 +186,12 @@ def curve(results_dir, run):
                      ([("L1", lambda e: e["fold9_macro_auc"]["L1"])] if len(sets) > 1 and "L1" in sets else []):
         vals = [key(e) for e in hist]
         gain = max(vals[-3:]) - max(vals[:cut + 1])
-        verdict = "still rising: consider more epochs" if gain > 0.002 else "flat: the epoch count is enough"
+        if gain > 0.002:
+            verdict = "still rising: consider more epochs"
+        elif gain < -0.002:
+            verdict = "peaked earlier and fell: the epoch count is enough"
+        else:
+            verdict = "flat: the epoch count is enough"
         print(f"{name}: the last three epochs gain {gain:+.4f} over epochs 0 to {cut}, {verdict}.")
 
 

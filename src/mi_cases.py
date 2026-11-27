@@ -199,7 +199,7 @@ def main():
         loc = main_location(subclasses[i])
         shown = ["I", SHOWN[loc] if loc else "II"]
         traces = [display(sig[:, LEADS.index(name)]) for name in shown]
-        lim = max(1.0, np.ceil(2 * max(np.percentile(np.abs(tr), 99.5) for tr in traces)) / 2 + 0.25)
+        lim = max(1.0, np.ceil(2 * max(np.abs(tr).max() for tr in traces)) / 2 + 0.25)   # no beat clipped
         for c, (name, tr) in enumerate(zip(shown, traces)):
             ax = axes[r, c]
             ax.set_ylim(-lim, lim)
@@ -238,12 +238,16 @@ def main():
         raise SystemExit(f'--window "{a.window}" should look like "1:5" (seconds)')
     span = (t >= start) & (t < end)
     lim = max(1.0, np.ceil(2 * max(np.percentile(np.abs(tr[span]), 99.5) for tr in traces.values())) / 2 + 0.25)
-    fig, axes = plt.subplots(len(shown), 1, figsize=(max(9.0, 3 + 1.0 * (end - start)), 1.9 * len(shown)), sharex=True)
+    # ECG paper proportions: 1 mV as tall as 0.4 s is wide, so each 0.2 s by 0.5 mV box is square
+    width = max(9.0, 3 + 1.0 * (end - start))
+    row = (width - 1.3) * (2 * lim * 0.4) / (end - start) + 0.45
+    fig, axes = plt.subplots(len(shown), 1, figsize=(width, row * len(shown) + 1.0), sharex=True)
     for ax, name in zip(axes, shown):
         ax.set_ylim(-lim, lim)
         ax.plot(t[span], traces[name][span], color=BLUE if name == "I" else INK, lw=1, zorder=2)
         ecg_paper(ax, seconds=end)
         ax.set_xlim(start, end)
+        ax.set_aspect(0.4, adjustable="box")
         ax.text(start + 0.05, lim * 0.92, lead_label(name), va="top", fontsize=10, fontweight="bold", color=INK)
         ax.set_ylabel("mV", fontsize=8, color=MUTED)
     for m in a.mark:
