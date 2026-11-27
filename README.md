@@ -27,6 +27,7 @@ src/
   plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
+  plot_method.py    the method diagram: one training step of the any-lead model with the teacher
   bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
 ```
 
@@ -291,6 +292,7 @@ Run these after step 5; they read the frozen results and change nothing.
 python src/plot_results.py             # main figure, results and test tables, AP on lead I, MI by location, training curves
 python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
+python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagnostic (about 2 minutes)
 ```
 
