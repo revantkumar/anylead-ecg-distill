@@ -289,7 +289,7 @@ done
 Run these after step 5; they read the frozen results and change nothing.
 
 ```bash
-python src/plot_results.py             # main figure, results and test tables, AP on lead I, MI by location, training curves
+python src/plot_results.py             # main figure, result, test and per-class tables, AP on lead I, MI by location, curves
 python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)

@@ -13,6 +13,8 @@ runs' history.json, and writes to figures/:
     ap_L1.png/.csv          average precision per class on lead I: L1 specialist, E4 and E5
     mi_location.png/.csv    the MI output's AUC for inferior and anteroseptal MI on each lead set
     training_curves.png     fold-9 macro-AUC and training loss by epoch for the teacher and E5 (seed 0)
+    per_class.csv/.tex      AUC and average precision per class for every model and lead set: mean and SD
+                            over seeds (the .tex holds the AUC rows)
 
 The .tex files hold table rows only (columns separated by &), so they drop into the report's own
 table environment. They keep 4 decimals, as bootstrap_fold10.csv does, so no number is rounded twice. Intervals that bootstrap_fold10.csv does not hold (average precision, and MI by
@@ -336,6 +338,23 @@ def main():
     mi = pd.DataFrame(mi_rows)
     counts = {"IMI": int(meta_f.IMI.sum()), "ASMI": int(meta_f.ASMI.sum()), "none": int((meta_f.MI == 0).sum())}
 
+    # 5. Per class, for every model and lead set: AUC and average precision, mean and SD over seeds
+    pc_rows = []
+    for label, key, seeds in TABLE_ROWS:
+        ks = [int(k) for k in seeds.split()]
+        for s in SETS:
+            model = model_for(key, s)
+            if model is None:
+                continue
+            zs = logits(model, s, ks)
+            for i, c in enumerate(CLASSES):
+                for kind, vals in (("auc", [metric(meta_f, z, np.arange(n), c) for z in zs]),
+                                   ("ap", [fast_ap(meta_f[c].values, z[:, i]) for z in zs])):
+                    vals = np.array(vals)
+                    pc_rows.append({"model": label, "key": key, "set": s, "metric": kind, "class": c,
+                                    "mean": vals.mean(), "sd": vals.std(ddof=1) if len(vals) > 1 else np.nan})
+    per_class = pd.DataFrame(pc_rows)
+
     # Write everything
     main_figure(tests, table, os.path.join(a.out, "results_main.png"))
     ap_figure(ap, prevalence, os.path.join(a.out, "ap_L1.png"))
@@ -345,6 +364,17 @@ def main():
     tests_df.to_csv(os.path.join(a.out, "tests.csv"), index=False, float_format="%.4f")
     ap.to_csv(os.path.join(a.out, "ap_L1.csv"), index=False, float_format="%.4f")
     mi.to_csv(os.path.join(a.out, "mi_location.csv"), index=False, float_format="%.4f")
+    per_class.to_csv(os.path.join(a.out, "per_class.csv"), index=False, float_format="%.4f")
+    with open(os.path.join(a.out, "per_class.tex"), "w") as f:
+        f.write("% Model & Lead set & " + " & ".join(CLASSES) + ": AUC, mean of the seeds\n")
+        auc = per_class[per_class.metric == "auc"]
+        for label, key, _ in TABLE_ROWS:
+            for s in SETS:
+                cells = auc[(auc.key == key) & (auc.set == s)].set_index("class")
+                if cells.empty:
+                    continue
+                f.write(f"{label} & {NAMES[SETS.index(s)]} & " + " & ".join(tex_num(cells.loc[c, 'mean']) for c in CLASSES)
+                        + " \\\\\n")
 
     with open(os.path.join(a.out, "results_table.tex"), "w") as f:
         f.write("% Model & Lead I & I + II & I + II + V2 & All 12: mean of the seeds [95% interval]\n")
@@ -370,7 +400,7 @@ def main():
         print(f"  {r.group:13s} {r.test:40s} {r.estimate:+.4f} [{r.ci_low:+.4f}, {r.ci_high:+.4f}]  "
               f"> {r.lower_end_above:+.2f}: {r.holds}")
     print(f"\nsaved to {a.out}/: results_main.png, results_table.csv/.tex, tests.csv/.tex, ap_L1.png/.csv, "
-          "mi_location.png/.csv, training_curves.png")
+          "mi_location.png/.csv, training_curves.png, per_class.csv/.tex")
 
 
 if __name__ == "__main__":

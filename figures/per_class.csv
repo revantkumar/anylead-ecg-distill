@@ -1,0 +1,171 @@
+model,key,set,metric,class,mean,sd
+Separate models (E2; E1 at 12 leads),sep,L1,auc,NORM,0.8896,0.0008
+Separate models (E2; E1 at 12 leads),sep,L1,ap,NORM,0.8412,0.0008
+Separate models (E2; E1 at 12 leads),sep,L1,auc,MI,0.7831,0.0015
+Separate models (E2; E1 at 12 leads),sep,L1,ap,MI,0.5596,0.0047
+Separate models (E2; E1 at 12 leads),sep,L1,auc,STTC,0.8769,0.0014
+Separate models (E2; E1 at 12 leads),sep,L1,ap,STTC,0.6930,0.0043
+Separate models (E2; E1 at 12 leads),sep,L1,auc,CD,0.8236,0.0011
+Separate models (E2; E1 at 12 leads),sep,L1,ap,CD,0.6965,0.0035
+Separate models (E2; E1 at 12 leads),sep,L1,auc,HYP,0.8098,0.0018
+Separate models (E2; E1 at 12 leads),sep,L1,ap,HYP,0.4808,0.0056
+Separate models (E2; E1 at 12 leads),sep,L2,auc,NORM,0.9310,0.0015
+Separate models (E2; E1 at 12 leads),sep,L2,ap,NORM,0.9033,0.0033
+Separate models (E2; E1 at 12 leads),sep,L2,auc,MI,0.8882,0.0009
+Separate models (E2; E1 at 12 leads),sep,L2,ap,MI,0.7610,0.0014
+Separate models (E2; E1 at 12 leads),sep,L2,auc,STTC,0.9182,0.0017
+Separate models (E2; E1 at 12 leads),sep,L2,ap,STTC,0.7805,0.0030
+Separate models (E2; E1 at 12 leads),sep,L2,auc,CD,0.8892,0.0016
+Separate models (E2; E1 at 12 leads),sep,L2,ap,CD,0.8024,0.0025
+Separate models (E2; E1 at 12 leads),sep,L2,auc,HYP,0.8563,0.0029
+Separate models (E2; E1 at 12 leads),sep,L2,ap,HYP,0.5574,0.0045
+Separate models (E2; E1 at 12 leads),sep,L3,auc,NORM,0.9420,0.0007
+Separate models (E2; E1 at 12 leads),sep,L3,ap,NORM,0.9205,0.0016
+Separate models (E2; E1 at 12 leads),sep,L3,auc,MI,0.9297,0.0011
+Separate models (E2; E1 at 12 leads),sep,L3,ap,MI,0.8462,0.0030
+Separate models (E2; E1 at 12 leads),sep,L3,auc,STTC,0.9291,0.0020
+Separate models (E2; E1 at 12 leads),sep,L3,ap,STTC,0.8116,0.0075
+Separate models (E2; E1 at 12 leads),sep,L3,auc,CD,0.9215,0.0012
+Separate models (E2; E1 at 12 leads),sep,L3,ap,CD,0.8494,0.0011
+Separate models (E2; E1 at 12 leads),sep,L3,auc,HYP,0.8563,0.0031
+Separate models (E2; E1 at 12 leads),sep,L3,ap,HYP,0.5621,0.0030
+Separate models (E2; E1 at 12 leads),sep,L12,auc,NORM,0.9518,0.0002
+Separate models (E2; E1 at 12 leads),sep,L12,ap,NORM,0.9355,0.0012
+Separate models (E2; E1 at 12 leads),sep,L12,auc,MI,0.9366,0.0017
+Separate models (E2; E1 at 12 leads),sep,L12,ap,MI,0.8590,0.0030
+Separate models (E2; E1 at 12 leads),sep,L12,auc,STTC,0.9367,0.0005
+Separate models (E2; E1 at 12 leads),sep,L12,ap,STTC,0.8326,0.0020
+Separate models (E2; E1 at 12 leads),sep,L12,auc,CD,0.9259,0.0019
+Separate models (E2; E1 at 12 leads),sep,L12,ap,CD,0.8598,0.0033
+Separate models (E2; E1 at 12 leads),sep,L12,auc,HYP,0.9024,0.0031
+Separate models (E2; E1 at 12 leads),sep,L12,ap,HYP,0.6759,0.0013
+Distilled lead-I student (E3),E3,L1,auc,NORM,0.8924,0.0003
+Distilled lead-I student (E3),E3,L1,ap,NORM,0.8444,0.0013
+Distilled lead-I student (E3),E3,L1,auc,MI,0.7875,0.0034
+Distilled lead-I student (E3),E3,L1,ap,MI,0.5625,0.0055
+Distilled lead-I student (E3),E3,L1,auc,STTC,0.8786,0.0010
+Distilled lead-I student (E3),E3,L1,ap,STTC,0.6955,0.0032
+Distilled lead-I student (E3),E3,L1,auc,CD,0.8288,0.0019
+Distilled lead-I student (E3),E3,L1,ap,CD,0.7051,0.0004
+Distilled lead-I student (E3),E3,L1,auc,HYP,0.8128,0.0020
+Distilled lead-I student (E3),E3,L1,ap,HYP,0.4903,0.0010
+"Any-lead, no teacher (E4)",E4,L1,auc,NORM,0.8936,0.0022
+"Any-lead, no teacher (E4)",E4,L1,ap,NORM,0.8502,0.0034
+"Any-lead, no teacher (E4)",E4,L1,auc,MI,0.7787,0.0036
+"Any-lead, no teacher (E4)",E4,L1,ap,MI,0.5482,0.0111
+"Any-lead, no teacher (E4)",E4,L1,auc,STTC,0.8736,0.0012
+"Any-lead, no teacher (E4)",E4,L1,ap,STTC,0.6891,0.0051
+"Any-lead, no teacher (E4)",E4,L1,auc,CD,0.8171,0.0018
+"Any-lead, no teacher (E4)",E4,L1,ap,CD,0.6956,0.0014
+"Any-lead, no teacher (E4)",E4,L1,auc,HYP,0.7995,0.0044
+"Any-lead, no teacher (E4)",E4,L1,ap,HYP,0.4615,0.0067
+"Any-lead, no teacher (E4)",E4,L2,auc,NORM,0.9301,0.0006
+"Any-lead, no teacher (E4)",E4,L2,ap,NORM,0.9027,0.0028
+"Any-lead, no teacher (E4)",E4,L2,auc,MI,0.8833,0.0001
+"Any-lead, no teacher (E4)",E4,L2,ap,MI,0.7509,0.0007
+"Any-lead, no teacher (E4)",E4,L2,auc,STTC,0.9185,0.0012
+"Any-lead, no teacher (E4)",E4,L2,ap,STTC,0.7814,0.0003
+"Any-lead, no teacher (E4)",E4,L2,auc,CD,0.8871,0.0030
+"Any-lead, no teacher (E4)",E4,L2,ap,CD,0.7995,0.0056
+"Any-lead, no teacher (E4)",E4,L2,auc,HYP,0.8520,0.0034
+"Any-lead, no teacher (E4)",E4,L2,ap,HYP,0.5434,0.0033
+"Any-lead, no teacher (E4)",E4,L3,auc,NORM,0.9402,0.0004
+"Any-lead, no teacher (E4)",E4,L3,ap,NORM,0.9185,0.0011
+"Any-lead, no teacher (E4)",E4,L3,auc,MI,0.9325,0.0009
+"Any-lead, no teacher (E4)",E4,L3,ap,MI,0.8456,0.0032
+"Any-lead, no teacher (E4)",E4,L3,auc,STTC,0.9264,0.0006
+"Any-lead, no teacher (E4)",E4,L3,ap,STTC,0.8091,0.0012
+"Any-lead, no teacher (E4)",E4,L3,auc,CD,0.9164,0.0014
+"Any-lead, no teacher (E4)",E4,L3,ap,CD,0.8389,0.0040
+"Any-lead, no teacher (E4)",E4,L3,auc,HYP,0.8657,0.0038
+"Any-lead, no teacher (E4)",E4,L3,ap,HYP,0.5636,0.0039
+"Any-lead, no teacher (E4)",E4,L12,auc,NORM,0.9454,0.0014
+"Any-lead, no teacher (E4)",E4,L12,ap,NORM,0.9269,0.0025
+"Any-lead, no teacher (E4)",E4,L12,auc,MI,0.9350,0.0008
+"Any-lead, no teacher (E4)",E4,L12,ap,MI,0.8500,0.0051
+"Any-lead, no teacher (E4)",E4,L12,auc,STTC,0.9334,0.0019
+"Any-lead, no teacher (E4)",E4,L12,ap,STTC,0.8262,0.0023
+"Any-lead, no teacher (E4)",E4,L12,auc,CD,0.9224,0.0007
+"Any-lead, no teacher (E4)",E4,L12,ap,CD,0.8458,0.0019
+"Any-lead, no teacher (E4)",E4,L12,auc,HYP,0.9029,0.0049
+"Any-lead, no teacher (E4)",E4,L12,ap,HYP,0.6765,0.0045
+Any-lead + teacher (E5),E5,L1,auc,NORM,0.8941,0.0025
+Any-lead + teacher (E5),E5,L1,ap,NORM,0.8494,0.0090
+Any-lead + teacher (E5),E5,L1,auc,MI,0.7862,0.0021
+Any-lead + teacher (E5),E5,L1,ap,MI,0.5608,0.0059
+Any-lead + teacher (E5),E5,L1,auc,STTC,0.8781,0.0007
+Any-lead + teacher (E5),E5,L1,ap,STTC,0.6958,0.0037
+Any-lead + teacher (E5),E5,L1,auc,CD,0.8251,0.0039
+Any-lead + teacher (E5),E5,L1,ap,CD,0.7040,0.0029
+Any-lead + teacher (E5),E5,L1,auc,HYP,0.8085,0.0041
+Any-lead + teacher (E5),E5,L1,ap,HYP,0.4752,0.0071
+Any-lead + teacher (E5),E5,L2,auc,NORM,0.9328,0.0013
+Any-lead + teacher (E5),E5,L2,ap,NORM,0.9071,0.0015
+Any-lead + teacher (E5),E5,L2,auc,MI,0.8885,0.0009
+Any-lead + teacher (E5),E5,L2,ap,MI,0.7590,0.0036
+Any-lead + teacher (E5),E5,L2,auc,STTC,0.9195,0.0020
+Any-lead + teacher (E5),E5,L2,ap,STTC,0.7918,0.0013
+Any-lead + teacher (E5),E5,L2,auc,CD,0.8888,0.0021
+Any-lead + teacher (E5),E5,L2,ap,CD,0.8069,0.0024
+Any-lead + teacher (E5),E5,L2,auc,HYP,0.8564,0.0016
+Any-lead + teacher (E5),E5,L2,ap,HYP,0.5570,0.0025
+Any-lead + teacher (E5),E5,L3,auc,NORM,0.9428,0.0010
+Any-lead + teacher (E5),E5,L3,ap,NORM,0.9231,0.0023
+Any-lead + teacher (E5),E5,L3,auc,MI,0.9347,0.0009
+Any-lead + teacher (E5),E5,L3,ap,MI,0.8526,0.0016
+Any-lead + teacher (E5),E5,L3,auc,STTC,0.9298,0.0012
+Any-lead + teacher (E5),E5,L3,ap,STTC,0.8212,0.0006
+Any-lead + teacher (E5),E5,L3,auc,CD,0.9180,0.0015
+Any-lead + teacher (E5),E5,L3,ap,CD,0.8476,0.0038
+Any-lead + teacher (E5),E5,L3,auc,HYP,0.8658,0.0023
+Any-lead + teacher (E5),E5,L3,ap,HYP,0.5758,0.0045
+Any-lead + teacher (E5),E5,L12,auc,NORM,0.9501,0.0009
+Any-lead + teacher (E5),E5,L12,ap,NORM,0.9327,0.0023
+Any-lead + teacher (E5),E5,L12,auc,MI,0.9369,0.0003
+Any-lead + teacher (E5),E5,L12,ap,MI,0.8555,0.0022
+Any-lead + teacher (E5),E5,L12,auc,STTC,0.9373,0.0005
+Any-lead + teacher (E5),E5,L12,ap,STTC,0.8387,0.0048
+Any-lead + teacher (E5),E5,L12,auc,CD,0.9269,0.0023
+Any-lead + teacher (E5),E5,L12,ap,CD,0.8589,0.0046
+Any-lead + teacher (E5),E5,L12,auc,HYP,0.9051,0.0042
+Any-lead + teacher (E5),E5,L12,ap,HYP,0.6886,0.0096
+"E5 without masks (E6, seed 0)",E6,L1,auc,NORM,0.8930,
+"E5 without masks (E6, seed 0)",E6,L1,ap,NORM,0.8479,
+"E5 without masks (E6, seed 0)",E6,L1,auc,MI,0.7898,
+"E5 without masks (E6, seed 0)",E6,L1,ap,MI,0.5567,
+"E5 without masks (E6, seed 0)",E6,L1,auc,STTC,0.8764,
+"E5 without masks (E6, seed 0)",E6,L1,ap,STTC,0.6874,
+"E5 without masks (E6, seed 0)",E6,L1,auc,CD,0.8246,
+"E5 without masks (E6, seed 0)",E6,L1,ap,CD,0.7018,
+"E5 without masks (E6, seed 0)",E6,L1,auc,HYP,0.8075,
+"E5 without masks (E6, seed 0)",E6,L1,ap,HYP,0.4809,
+"E5 without masks (E6, seed 0)",E6,L2,auc,NORM,0.9319,
+"E5 without masks (E6, seed 0)",E6,L2,ap,NORM,0.9067,
+"E5 without masks (E6, seed 0)",E6,L2,auc,MI,0.8892,
+"E5 without masks (E6, seed 0)",E6,L2,ap,MI,0.7569,
+"E5 without masks (E6, seed 0)",E6,L2,auc,STTC,0.9189,
+"E5 without masks (E6, seed 0)",E6,L2,ap,STTC,0.7904,
+"E5 without masks (E6, seed 0)",E6,L2,auc,CD,0.8875,
+"E5 without masks (E6, seed 0)",E6,L2,ap,CD,0.8045,
+"E5 without masks (E6, seed 0)",E6,L2,auc,HYP,0.8601,
+"E5 without masks (E6, seed 0)",E6,L2,ap,HYP,0.5734,
+"E5 without masks (E6, seed 0)",E6,L3,auc,NORM,0.9420,
+"E5 without masks (E6, seed 0)",E6,L3,ap,NORM,0.9216,
+"E5 without masks (E6, seed 0)",E6,L3,auc,MI,0.9319,
+"E5 without masks (E6, seed 0)",E6,L3,ap,MI,0.8489,
+"E5 without masks (E6, seed 0)",E6,L3,auc,STTC,0.9297,
+"E5 without masks (E6, seed 0)",E6,L3,ap,STTC,0.8282,
+"E5 without masks (E6, seed 0)",E6,L3,auc,CD,0.9175,
+"E5 without masks (E6, seed 0)",E6,L3,ap,CD,0.8464,
+"E5 without masks (E6, seed 0)",E6,L3,auc,HYP,0.8676,
+"E5 without masks (E6, seed 0)",E6,L3,ap,HYP,0.5858,
+"E5 without masks (E6, seed 0)",E6,L12,auc,NORM,0.9510,
+"E5 without masks (E6, seed 0)",E6,L12,ap,NORM,0.9325,
+"E5 without masks (E6, seed 0)",E6,L12,auc,MI,0.9378,
+"E5 without masks (E6, seed 0)",E6,L12,ap,MI,0.8620,
+"E5 without masks (E6, seed 0)",E6,L12,auc,STTC,0.9370,
+"E5 without masks (E6, seed 0)",E6,L12,ap,STTC,0.8433,
+"E5 without masks (E6, seed 0)",E6,L12,auc,CD,0.9285,
+"E5 without masks (E6, seed 0)",E6,L12,ap,CD,0.8626,
+"E5 without masks (E6, seed 0)",E6,L12,auc,HYP,0.9027,
+"E5 without masks (E6, seed 0)",E6,L12,ap,HYP,0.6937,

@@ -14,7 +14,8 @@ E5 seed 0 scores lowest on lead I, as the plan says, and writes to figures/:
                            its MI location
     mi_strip_<ecg_id>.png  one case on the leads of its MI location, for annotating (--strip, --mark);
                            by default the lowest-scored inferior MI that E5 catches once lead II is added
-    mi_by_location.csv     by MI location: the MI output's AUC on lead I for E4 and E5 and their
+    mi_by_location.csv     by MI location (inferior, anterior, both, or lateral or posterior only, which
+                           together cover every MI ECG once): the MI output's AUC on lead I for E4 and E5 and their
                            difference (where the teacher's MI gain comes from), and the share of MI
                            ECGs that E5 flags on each lead set at a 10% false-alarm rate set on fold 9
 
@@ -103,8 +104,8 @@ def main():
     p.add_argument("--raw", default="data/raw", help="the PTB-XL folder (or its parent), for the metadata")
     p.add_argument("--results", default="results")
     p.add_argument("--out", default="figures")
-    p.add_argument("--strip", type=int, help="ecg_id of the case to draw on its own (default: the first "
-                                             "inferior MI among the cases)")
+    p.add_argument("--strip", type=int, help="ecg_id of the case to draw on its own (default: the lowest-scored "
+                                             "inferior MI that E5 catches once lead II is added)")
     p.add_argument("--mark", action="append", default=[], metavar="LEAD:SECONDS:TEXT",
                    help='an arrow on the strip, e.g. "III:2.3:Q wave" (repeat for more)')
     p.add_argument("--window", default="0:10", metavar="START:END", help="seconds of the strip to draw, e.g. 1:5")
@@ -160,10 +161,10 @@ def main():
     # 2. By MI location: where the teacher's gain on lead I comes from, and what each lead set catches
     rs = resamples(meta_f, a.results, 10, 1000, 0)
     sub = [set(s) for s in subclasses]
-    groups = {"inferior only": np.array([s == {"IMI"} for s in sub]),
-              "anterior only": np.array([s == {"AMI"} for s in sub]),
-              "inferior and anterior": np.array([{"IMI", "AMI"} <= s for s in sub]),
-              "lateral or posterior, no inferior or anterior": np.array([bool(s) and not s & {"IMI", "AMI"} for s in sub]),
+    groups = {"inferior, not anterior": np.array(["IMI" in s and "AMI" not in s for s in sub]),   # together these
+              "anterior, not inferior": np.array(["AMI" in s and "IMI" not in s for s in sub]),   # four cover every
+              "inferior and anterior": np.array([{"IMI", "AMI"} <= s for s in sub]),             # MI ECG once
+              "lateral or posterior only": np.array([bool(s) and not s & {"IMI", "AMI"} for s in sub]),
               "every MI": is_mi.copy()}
     zs = {(m, k): logits(f"{m}_s{k}", "L1")[:, MI] for m in ("E4", "E5") for k in SEEDS}
     # Thresholds at a 10% false-alarm rate: the 90th percentile of fold 9's no-MI scores, per seed and lead set
@@ -283,7 +284,7 @@ def main():
     print("\nBy MI location (fold 10; AUC of the MI output against the ECGs with no MI; flagged = share above "
           "a 10% false-alarm threshold set on fold 9; means over 3 seeds):")
     for r in loc_df.itertuples():
-        print(f"  {r.location:46s} n={r.n_ecgs:3d}  lead-I AUC E4 {r.E4_auc_L1:.3f}  E5 {r.E5_auc_L1:.3f}  "
+        print(f"  {r.location:26s} n={r.n_ecgs:3d}  lead-I AUC E4 {r.E4_auc_L1:.3f}  E5 {r.E5_auc_L1:.3f}  "
               f"difference {r.E5_minus_E4:+.4f} [{r.ci_low:+.4f}, {r.ci_high:+.4f}]  flagged by E5: " +
               ", ".join(f"{NAMES[s]} {getattr(r, f'E5_flagged_{s}'):.0%}" for s in SETS))
     print(f"\nsaved {a.out}/mi_cases.csv, mi_cases.png, mi_by_location.csv and {strip_path}")
