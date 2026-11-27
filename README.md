@@ -241,9 +241,11 @@ caffeinate -i python src/train.py --run E6_s0 --kind anylead_nomask --seed 0 $(p
 
 **5. Test the hypotheses on fold 10** (a few minutes), only once every run above has finished. Each
 `--bootstrap` line prints the difference with its 95% interval and adds a row to
-`results/bootstrap_fold10.csv`. The first line scores every final run. Then come H1 (the distilled
-student against the L1 specialist), H2 (the any-lead model with the teacher against each specialist
-and the teacher, margin −0.01), H3 (the teacher's effect on MI with lead I) and the mask ablation.
+`results/bootstrap_fold10.csv` (running a line again adds its row again; `plot_results.py` uses the
+latest, or delete the file to start afresh). The first line scores the final seed-0 runs and writes
+`results/scores_fold10.csv`. Then come H1 (the distilled student against the L1 specialist), H2 (the
+any-lead model with the teacher against each specialist and the teacher, margin −0.01), H3 (the
+teacher's effect on MI with lead I) and the mask ablation.
 
 ```bash
 python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0 --fold 10
@@ -300,6 +302,8 @@ for the final seed-0 runs, and the rest write to figures/.
 python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0   # fold-9 scores, final runs
 python src/plot_results.py             # main figure, result, test and per-class tables, AP on lead I, MI by location, curves
 python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
+python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" \
+  --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
@@ -307,11 +311,13 @@ python src/plot_classes.py             # class counts and classes per ECG
 python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagnostic (about 2 minutes)
 ```
 
-`mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip for
-the report, name the case, choose a few seconds and mark what you see, as lead, time in seconds and
-text. The report's strip is drawn with
-`python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" --mark "aVF:1.37:q wave"`.
-The files results/log_step*.txt hold the printed output of each step as it ran.
+`mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip, as
+the second `mi_cases.py` command does for the report, name the case (`--strip`), choose a few seconds
+(`--window`) and mark what you see, as lead, time in seconds and text (`--mark`).
+
+The files results/log_step*.txt hold the printed output of steps 1 to 5 of the tuning and final runs.
+The end of log_step5_extra.txt holds the output of `plot_results.py` and `mi_cases.py`, rerun with
+the committed code.
 
 `figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
 the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,

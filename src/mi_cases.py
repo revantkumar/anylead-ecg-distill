@@ -19,10 +19,10 @@ E5 seed 0 scores lowest on lead I, as the plan says, and writes to figures/:
                            difference (where the teacher's MI gain comes from), and the share of MI
                            ECGs that E5 flags on each lead set at a 10% false-alarm rate set on fold 9
 
-The likely reason for each miss (location, low signal or label noise) is a judgement made by looking
-at the strips; the table holds the evidence. PTB-XL groups the MI codes into four locations (inferior,
-anterior, lateral, posterior). Inferior MI shows mainly in II, III and aVF, which lead I does not see.
-The noise notes are ptbxl_database.csv's baseline_drift, static_noise, burst_noise and
+The likely reason for each miss (location, weak label, or hard even with 12 leads) is a judgement made
+by looking at the strips; the table holds the evidence. PTB-XL groups the MI codes into four locations
+(inferior, anterior, lateral, posterior). Inferior MI shows mainly in II, III and aVF, which lead I does
+not see. The noise notes are ptbxl_database.csv's baseline_drift, static_noise, burst_noise and
 electrodes_problems. The AUCs use the 1,608 fold-10 ECGs with no MI as negatives and the saved
 patient resamples for 95% intervals, with the three seeds averaged within each resample.
 """
@@ -237,7 +237,8 @@ def main():
     except ValueError:
         raise SystemExit(f'--window "{a.window}" should look like "1:5" (seconds)')
     span = (t >= start) & (t < end)
-    lim = max(1.0, np.ceil(2 * max(np.percentile(np.abs(tr[span]), 99.5) for tr in traces.values())) / 2 + 0.25)
+    lim = max(1.0, np.ceil(2 * max(np.percentile(np.abs(tr[span]), 99.5) for tr in traces.values())) / 2 + 0.25,
+              max(np.abs(tr[span]).max() for tr in traces.values()) + 0.1)   # no beat clipped
     # ECG paper proportions: 1 mV as tall as 0.4 s is wide, so each 0.2 s by 0.5 mV box is square
     width = max(9.0, 3 + 1.0 * (end - start))
     row = (width - 1.3) * (2 * lim * 0.4) / (end - start) + 0.45
