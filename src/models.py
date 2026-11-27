@@ -1,7 +1,7 @@
 """resnet1d_wang ported to plain PyTorch (plan: Models and training settings).
 
 Ported from the PTB-XL benchmark's code/models/resnet1d.py and basic_conv1d.py
-(GPL-3.0; credit it in the report), with the settings its fastai_model.py uses:
+(GPL-3.0, so this repo is GPL-3.0 too; see LICENSE), with the settings its fastai_model.py uses:
 kernel_size=5 (each block uses 5 then 3), ps_head=0.5, one 128-unit hidden layer.
 
 Check the shapes on a fake batch:

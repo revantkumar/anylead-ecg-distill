@@ -3,8 +3,9 @@
 Stanford CS230 (Fall 2026) project by Revant Kumar and Praphull Kumar.
 
 One ECG classifier for four lead sets (lead I; I + II; I + II + V2; all 12), trained on PTB-XL v1.0.3
-with a random lead set per record and a frozen 12-lead teacher. The full plan, with every number to
-check against, is the team's "ECG project plan" doc.
+with a random lead set per record and a frozen 12-lead teacher. The final report describes the
+method, settings and results. Code comments that cite "plan: <section>" refer to the team's working
+plan, a private doc; the report covers the same ground.
 
 ## Repo layout
 
@@ -18,7 +19,7 @@ src/
   plot_classes.py   class counts and classes per ECG
   models.py         resnet1d_wang ported to PyTorch (python src/models.py checks shapes)
   datasets.py       dataset and lead masks (python src/datasets.py data checks the masks)
-  losses.py         distill_loss (python src/losses.py runs the plan's checks)
+  losses.py         distill_loss (python src/losses.py runs its checks)
   train.py          one script for every run: teacher, specialist, distilled, any-lead
   cache_teacher.py  the frozen teacher's logits for every record, one file per teacher seed
   smoke.py          two-batch smoke test
@@ -316,7 +317,11 @@ use the plain names, such as `E2_L2_s1` and `E5_s2`.
 ## Credits
 
 - Data: PTB-XL v1.0.3 (Wagner et al., PhysioNet, 2022; CC BY 4.0). Cite the dataset, the
-  Scientific Data paper and the standard PhysioNet citation.
-- Model: ported from the PTB-XL benchmark (Strodthoff et al., 2021,
-  github.com/helme/ecg_ptbxl_benchmarking, GPL-3.0). If you publish code that copies it, release
-  that code under GPL-3.0 too.
+  Scientific Data paper and the standard PhysioNet citation. The data is not in this repo.
+- Model: `src/models.py` is ported from the PTB-XL benchmark (Strodthoff et al., 2021,
+  github.com/helme/ecg_ptbxl_benchmarking, GPL-3.0).
+
+## License
+
+This code is released under the GNU General Public License v3.0; see `LICENSE`. The license follows
+from `src/models.py`, which is ported from GPL-3.0 code. PTB-XL keeps its own CC BY 4.0 license.
