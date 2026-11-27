@@ -1,0 +1,22 @@
+{
+ "data": "data",
+ "results": "results",
+ "run": "E4_lr0.03_wd0.001_s0",
+ "kind": "anylead",
+ "lead_set": null,
+ "alpha": 0.0,
+ "T": 1.0,
+ "teacher_logits": null,
+ "max_lr": 0.03,
+ "weight_decay": 0.001,
+ "epochs": 80,
+ "bs": 128,
+ "seed": 0,
+ "n_train": 0,
+ "resume": false,
+ "overwrite": false,
+ "device": "mps",
+ "torch": "2.14.1",
+ "numpy": "2.5.3",
+ "teacher_source": null
+}

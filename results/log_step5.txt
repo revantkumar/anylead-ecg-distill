@@ -1,0 +1,309 @@
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+Fold 10 (test): 2,158 ECGs. AUC is 0.5 for guessing and 1 for perfect.
+
+AUC (macro, then per class; IMI and ASMI use the MI output):
+     run set  macro-AUC  NORM    MI  STTC    CD   HYP   IMI  ASMI
+   E1_s0 L12      0.932 0.952 0.938 0.937 0.925 0.906 0.939 0.970
+E2_L1_s0  L1      0.837 0.890 0.784 0.878 0.823 0.811 0.734 0.852
+E2_L2_s0  L2      0.897 0.932 0.889 0.917 0.890 0.858 0.925 0.879
+E2_L3_s0  L3      0.915 0.941 0.929 0.930 0.920 0.857 0.923 0.964
+   E3_s0  L1      0.840 0.893 0.787 0.878 0.829 0.815 0.739 0.852
+   E4_s0  L1      0.832 0.895 0.775 0.875 0.815 0.799 0.728 0.841
+   E4_s0  L2      0.894 0.930 0.883 0.919 0.884 0.855 0.922 0.870
+   E4_s0  L3      0.917 0.940 0.932 0.927 0.916 0.870 0.937 0.958
+   E4_s0 L12      0.930 0.947 0.936 0.935 0.923 0.908 0.938 0.961
+   E5_s0  L1      0.839 0.895 0.788 0.878 0.828 0.805 0.738 0.857
+   E5_s0  L2      0.897 0.932 0.889 0.919 0.890 0.856 0.922 0.885
+   E5_s0  L3      0.918 0.943 0.935 0.929 0.918 0.866 0.934 0.966
+   E5_s0 L12      0.932 0.951 0.937 0.937 0.929 0.909 0.935 0.967
+   E6_s0  L1      0.838 0.893 0.790 0.876 0.825 0.808 0.744 0.858
+   E6_s0  L2      0.898 0.932 0.889 0.919 0.888 0.860 0.923 0.884
+   E6_s0  L3      0.918 0.942 0.932 0.930 0.917 0.868 0.932 0.965
+   E6_s0 L12      0.931 0.951 0.938 0.937 0.929 0.903 0.935 0.970 
+
+Average precision per class (a model that guesses scores the class's share of ECGs: NORM 0.45, MI 0.25, STTC 0.24, CD 0.23, HYP 0.12):
+     run set  NORM    MI  STTC    CD   HYP
+   E1_s0 L12 0.936 0.861 0.831 0.861 0.676
+E2_L1_s0  L1 0.842 0.564 0.697 0.696 0.479
+E2_L2_s0  L2 0.907 0.762 0.777 0.804 0.557
+E2_L3_s0  L3 0.919 0.843 0.816 0.849 0.565
+   E3_s0  L1 0.844 0.566 0.693 0.705 0.491
+   E4_s0  L1 0.851 0.536 0.688 0.697 0.458
+   E4_s0  L2 0.902 0.751 0.781 0.793 0.544
+   E4_s0  L3 0.918 0.844 0.808 0.836 0.568
+   E4_s0 L12 0.929 0.851 0.826 0.848 0.681
+   E5_s0  L1 0.853 0.563 0.692 0.707 0.467
+   E5_s0  L2 0.908 0.760 0.791 0.808 0.560
+   E5_s0  L3 0.925 0.852 0.821 0.846 0.572
+   E5_s0 L12 0.935 0.853 0.837 0.859 0.690
+   E6_s0  L1 0.848 0.557 0.687 0.702 0.481
+   E6_s0  L2 0.907 0.757 0.790 0.804 0.573
+   E6_s0  L3 0.922 0.849 0.828 0.846 0.586
+   E6_s0 L12 0.932 0.862 0.843 0.863 0.694
+
+saved results/scores_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+Drew 1000 resamples of the 1,877 fold-10 patients (seed 0), saved results/bootstrap_fold10_n1000_seed0.npz
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E3 on L1         0.8400 ± 0.0002 (mean ± SD over seeds)
+  E2_L1 on L1      0.8366 ± 0.0008 (mean ± SD over seeds)
+  E3 on L1 minus E2_L1 on L1: +0.0034, 95% interval +0.0012 to +0.0058
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L1         0.8384 ± 0.0022 (mean ± SD over seeds)
+  E2_L1 on L1      0.8366 ± 0.0008 (mean ± SD over seeds)
+  E5 on L1 minus E2_L1 on L1: +0.0018, 95% interval -0.0009 to +0.0046
+  Lower end above -0.01: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L2         0.8972 ± 0.0000 (mean ± SD over seeds)
+  E2_L2 on L2      0.8966 ± 0.0007 (mean ± SD over seeds)
+  E5 on L2 minus E2_L2 on L2: +0.0006, 95% interval -0.0021 to +0.0032
+  Lower end above -0.01: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L3         0.9182 ± 0.0002 (mean ± SD over seeds)
+  E2_L3 on L3      0.9157 ± 0.0009 (mean ± SD over seeds)
+  E5 on L3 minus E2_L3 on L3: +0.0025, 95% interval -0.0000 to +0.0051
+  Lower end above -0.01: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L12        0.9313 ± 0.0015 (mean ± SD over seeds)
+  E1 on L12        0.9306 ± 0.0008 (mean ± SD over seeds)
+  E5 on L12 minus E1 on L12: +0.0006, 95% interval -0.0010 to +0.0023
+  Lower end above -0.01: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+AUC of MI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L1         0.7862 ± 0.0021 (mean ± SD over seeds)
+  E4 on L1         0.7787 ± 0.0036 (mean ± SD over seeds)
+  E5 on L1 minus E4 on L1: +0.0075, 95% interval +0.0009 to +0.0144
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L1         0.8387
+  E6 on L1         0.8383
+  E5 on L1 minus E6 on L1: +0.0004, 95% interval -0.0024 to +0.0035
+  Lower end above +0.00: no
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L2         0.8972
+  E6 on L2         0.8975
+  E5 on L2 minus E6 on L2: -0.0003, 95% interval -0.0025 to +0.0018
+  Lower end above +0.00: no
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L3         0.9184
+  E6 on L3         0.9177
+  E5 on L3 minus E6 on L3: +0.0007, 95% interval -0.0015 to +0.0029
+  Lower end above +0.00: no
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L12        0.9324
+  E6 on L12        0.9314
+  E5 on L12 minus E6 on L12: +0.0010, 95% interval -0.0009 to +0.0028
+  Lower end above +0.00: no
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for IMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E2_L2 on L2      0.9216 ± 0.0032 (mean ± SD over seeds)
+  E2_L1 on L1      0.7328 ± 0.0023 (mean ± SD over seeds)
+  E2_L2 on L2 minus E2_L1 on L1: +0.1888, 95% interval +0.1590 to +0.2196
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for ASMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E2_L3 on L3      0.9636 ± 0.0012 (mean ± SD over seeds)
+  E2_L2 on L2      0.8810 ± 0.0021 (mean ± SD over seeds)
+  E2_L3 on L3 minus E2_L2 on L2: +0.0826, 95% interval +0.0620 to +0.1040
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for IMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L2         0.9223 ± 0.0039 (mean ± SD over seeds)
+  E4 on L1         0.7289 ± 0.0018 (mean ± SD over seeds)
+  E4 on L2 minus E4 on L1: +0.1934, 95% interval +0.1662 to +0.2224
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for ASMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L3         0.9599 ± 0.0022 (mean ± SD over seeds)
+  E4 on L2         0.8702 ± 0.0017 (mean ± SD over seeds)
+  E4 on L3 minus E4 on L2: +0.0897, 95% interval +0.0695 to +0.1116
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for IMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L2         0.9199 ± 0.0032 (mean ± SD over seeds)
+  E5 on L1         0.7352 ± 0.0039 (mean ± SD over seeds)
+  E5 on L2 minus E5 on L1: +0.1847, 95% interval +0.1572 to +0.2125
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+MI-output AUC for ASMI, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L3         0.9660 ± 0.0005 (mean ± SD over seeds)
+  E5 on L2         0.8842 ± 0.0021 (mean ± SD over seeds)
+  E5 on L3 minus E5 on L2: +0.0818, 95% interval +0.0631 to +0.1022
+  Lower end above +0.00: yes
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E1 on L12        0.9306 ± 0.0008 (mean ± SD over seeds)
+  95% interval: 0.9235 to 0.9369
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E2_L1 on L1      0.8366 ± 0.0008 (mean ± SD over seeds)
+  95% interval: 0.8255 to 0.8478
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E2_L2 on L2      0.8966 ± 0.0007 (mean ± SD over seeds)
+  95% interval: 0.8873 to 0.9046
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E2_L3 on L3      0.9157 ± 0.0009 (mean ± SD over seeds)
+  95% interval: 0.9072 to 0.9233
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E3 on L1         0.8400 ± 0.0002 (mean ± SD over seeds)
+  95% interval: 0.8286 to 0.8516
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L1         0.8325 ± 0.0015 (mean ± SD over seeds)
+  95% interval: 0.8214 to 0.8434
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L2         0.8942 ± 0.0011 (mean ± SD over seeds)
+  95% interval: 0.8851 to 0.9024
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L3         0.9162 ± 0.0008 (mean ± SD over seeds)
+  95% interval: 0.9081 to 0.9238
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E4 on L12        0.9278 ± 0.0019 (mean ± SD over seeds)
+  95% interval: 0.9201 to 0.9346
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L1         0.8384 ± 0.0022 (mean ± SD over seeds)
+  95% interval: 0.8276 to 0.8495
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L2         0.8972 ± 0.0000 (mean ± SD over seeds)
+  95% interval: 0.8884 to 0.9054
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L3         0.9182 ± 0.0002 (mean ± SD over seeds)
+  95% interval: 0.9102 to 0.9255
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0 1 2, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E5 on L12        0.9313 ± 0.0015 (mean ± SD over seeds)
+  95% interval: 0.9239 to 0.9379
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E6 on L1         0.8383
+  95% interval: 0.8268 to 0.8498
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E6 on L2         0.8975
+  95% interval: 0.8885 to 0.9059
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E6 on L3         0.9177
+  95% interval: 0.9094 to 0.9252
+  added to results/bootstrap_fold10.csv
+Fold 10 is the test set: score finished runs only, and do not re-choose or retrain anything after seeing these numbers.
+
+
+macro-AUC, fold 10, seeds 0, 1000 resamples used, 0 skipped (a class with no positives or no negatives)
+  E6 on L12        0.9314
+  95% interval: 0.9238 to 0.9382
+  added to results/bootstrap_fold10.csv

@@ -1,0 +1,17 @@
+{
+ "data": "data",
+ "results": "results",
+ "run": "E2_L1_lr0.003_s0",
+ "kind": "specialist",
+ "lead_set": "L1",
+ "alpha": 0.0,
+ "T": 1.0,
+ "teacher_logits": null,
+ "max_lr": 0.003,
+ "epochs": 20,
+ "bs": 128,
+ "seed": 0,
+ "n_train": 0,
+ "resume": false,
+ "device": "mps"
+}

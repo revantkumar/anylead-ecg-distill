@@ -1,0 +1,29 @@
+{
+ "data": "data",
+ "results": "results",
+ "run": "E3_a0.9_T1_s0",
+ "kind": "specialist",
+ "lead_set": "L1",
+ "alpha": 0.9,
+ "T": 1.0,
+ "teacher_logits": "data/teacher_logits_s0.npy",
+ "max_lr": 0.003,
+ "weight_decay": 0.001,
+ "epochs": 20,
+ "bs": 128,
+ "seed": 0,
+ "n_train": 0,
+ "resume": false,
+ "overwrite": false,
+ "device": "mps",
+ "torch": "2.14.1",
+ "numpy": "2.5.3",
+ "teacher_source": {
+  "teacher_run": "E1_s0",
+  "picked_from": "E1_lr0.01_wd0.1_s0",
+  "max_lr": 0.01,
+  "weight_decay": 0.1,
+  "epochs": 20,
+  "best_pt_sha1": "e6a4787c49f1c7a0544b5e0add66d9b7c3bb11de"
+ }
+}

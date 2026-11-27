@@ -1,6 +1,14 @@
-# Data and run outputs stay out of git (sync them through S3 or a shared drive instead)
+# Data and run outputs stay out of git (sync them through S3 or a shared drive instead),
+# except each run's text records and the score tables
 data/
-results/
+results/*
+!results/*.csv
+!results/log_step*.txt
+!results/*/
+results/*/*
+!results/*/config.json
+!results/*/history.json
+!results/*/picked.json
 *.pt
 *.npy
 *.npz

@@ -1,0 +1,22 @@
+{
+ "data": "data",
+ "results": "results",
+ "run": "E2_L2_lr0.003_wd0.01_s0",
+ "kind": "specialist",
+ "lead_set": "L2",
+ "alpha": 0.0,
+ "T": 1.0,
+ "teacher_logits": null,
+ "max_lr": 0.003,
+ "weight_decay": 0.01,
+ "epochs": 20,
+ "bs": 128,
+ "seed": 0,
+ "n_train": 0,
+ "resume": false,
+ "overwrite": false,
+ "device": "mps",
+ "torch": "2.14.1",
+ "numpy": "2.5.3",
+ "teacher_source": null
+}

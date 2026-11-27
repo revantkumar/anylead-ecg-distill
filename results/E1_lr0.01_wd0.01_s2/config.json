@@ -1,0 +1,17 @@
+{
+ "data": "data",
+ "results": "results",
+ "run": "E1_s2",
+ "kind": "teacher",
+ "lead_set": "L12",
+ "alpha": 0.0,
+ "T": 1.0,
+ "teacher_logits": null,
+ "max_lr": 0.01,
+ "epochs": 20,
+ "bs": 128,
+ "seed": 2,
+ "n_train": 0,
+ "resume": false,
+ "device": "mps"
+}
