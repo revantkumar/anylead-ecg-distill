@@ -1,0 +1,18 @@
+model,key,set,run,mean,sd,ci_low,ci_high
+Separate models (E2; E1 at 12 leads),sep,L1,E2_L1,0.8366,0.0008,0.8255,0.8478
+Separate models (E2; E1 at 12 leads),sep,L2,E2_L2,0.8966,0.0007,0.8873,0.9046
+Separate models (E2; E1 at 12 leads),sep,L3,E2_L3,0.9157,0.0009,0.9072,0.9233
+Separate models (E2; E1 at 12 leads),sep,L12,E1,0.9306,0.0008,0.9235,0.9369
+Distilled lead-I student (E3),E3,L1,E3,0.8400,0.0002,0.8286,0.8516
+"Any-lead, no teacher (E4)",E4,L1,E4,0.8325,0.0015,0.8214,0.8434
+"Any-lead, no teacher (E4)",E4,L2,E4,0.8942,0.0011,0.8851,0.9024
+"Any-lead, no teacher (E4)",E4,L3,E4,0.9162,0.0008,0.9081,0.9238
+"Any-lead, no teacher (E4)",E4,L12,E4,0.9278,0.0019,0.9201,0.9346
+Any-lead + teacher (E5),E5,L1,E5,0.8384,0.0022,0.8276,0.8495
+Any-lead + teacher (E5),E5,L2,E5,0.8972,0.0000,0.8884,0.9054
+Any-lead + teacher (E5),E5,L3,E5,0.9182,0.0002,0.9102,0.9255
+Any-lead + teacher (E5),E5,L12,E5,0.9313,0.0015,0.9239,0.9379
+"E5 without masks (E6, seed 0)",E6,L1,E6,0.8383,,0.8268,0.8498
+"E5 without masks (E6, seed 0)",E6,L2,E6,0.8975,,0.8885,0.9059
+"E5 without masks (E6, seed 0)",E6,L3,E6,0.9177,,0.9094,0.9252
+"E5 without masks (E6, seed 0)",E6,L12,E6,0.9314,,0.9238,0.9382

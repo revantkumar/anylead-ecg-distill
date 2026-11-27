@@ -1,0 +1,44 @@
+group,test,metric,seeds,estimate,ci_low,ci_high,lower_end_above,holds
+H1,E3 vs L1 specialist,macro,0 1 2,0.0034,0.0012,0.0058,0.0000,yes
+H2,E5 vs L1 specialist,macro,0 1 2,0.0018,-0.0009,0.0046,-0.0100,yes
+H2,E5 vs L2 specialist,macro,0 1 2,0.0006,-0.0021,0.0032,-0.0100,yes
+H2,E5 vs L3 specialist,macro,0 1 2,0.0025,-0.0000,0.0051,-0.0100,yes
+H2,E5 vs teacher,macro,0 1 2,0.0006,-0.0010,0.0023,-0.0100,yes
+H3,"E5 vs E4, MI AUC on lead I",MI,0 1 2,0.0075,0.0009,0.0144,0.0000,yes
+Mask ablation,E5 vs E6 on L1,macro,0,0.0004,-0.0024,0.0035,0.0000,no
+Mask ablation,E5 vs E6 on L2,macro,0,-0.0003,-0.0025,0.0018,0.0000,no
+Mask ablation,E5 vs E6 on L3,macro,0,0.0007,-0.0015,0.0029,0.0000,no
+Mask ablation,E5 vs E6 on L12,macro,0,0.0010,-0.0009,0.0028,0.0000,no
+MI location,"Specialists: IMI, I + II vs lead I",IMI,0 1 2,0.1888,0.1590,0.2196,0.0000,yes
+MI location,"Specialists: ASMI, I + II + V2 vs I + II",ASMI,0 1 2,0.0826,0.0620,0.1040,0.0000,yes
+MI location,"E4: IMI, I + II vs lead I",IMI,0 1 2,0.1934,0.1662,0.2224,0.0000,yes
+MI location,"E4: ASMI, I + II + V2 vs I + II",ASMI,0 1 2,0.0897,0.0695,0.1116,0.0000,yes
+MI location,"E5: IMI, I + II vs lead I",IMI,0 1 2,0.1847,0.1572,0.2125,0.0000,yes
+MI location,"E5: ASMI, I + II + V2 vs I + II",ASMI,0 1 2,0.0818,0.0631,0.1022,0.0000,yes
+Reference,E4 vs L1 specialist,macro,0 1 2,-0.0041,-0.0077,-0.0009,-0.0100,yes
+Reference,E4 vs L2 specialist,macro,0 1 2,-0.0024,-0.0050,0.0002,-0.0100,yes
+Reference,E4 vs L3 specialist,macro,0 1 2,0.0005,-0.0022,0.0035,-0.0100,yes
+Reference,E4 vs teacher,macro,0 1 2,-0.0028,-0.0053,-0.0005,-0.0100,yes
+Exploratory,E5 vs E4 on L1,macro,0 1 2,0.0059,0.0034,0.0088,0.0000,yes
+Exploratory,"E5 vs E4 on L1, NORM AUC",NORM,0 1 2,0.0005,-0.0029,0.0040,0.0000,no
+Exploratory,"E5 vs E4 on L1, STTC AUC",STTC,0 1 2,0.0045,0.0008,0.0085,0.0000,yes
+Exploratory,"E5 vs E4 on L1, CD AUC",CD,0 1 2,0.0081,0.0001,0.0161,0.0000,yes
+Exploratory,"E5 vs E4 on L1, HYP AUC",HYP,0 1 2,0.0090,0.0035,0.0153,0.0000,yes
+Exploratory,E5 vs E4 on L2,macro,0 1 2,0.0030,0.0007,0.0054,0.0000,yes
+Exploratory,"E5 vs E4 on L2, NORM AUC",NORM,0 1 2,0.0027,0.0003,0.0052,0.0000,yes
+Exploratory,"E5 vs E4 on L2, MI AUC",MI,0 1 2,0.0052,0.0015,0.0092,0.0000,yes
+Exploratory,"E5 vs E4 on L2, STTC AUC",STTC,0 1 2,0.0010,-0.0016,0.0035,0.0000,no
+Exploratory,"E5 vs E4 on L2, CD AUC",CD,0 1 2,0.0017,-0.0036,0.0073,0.0000,no
+Exploratory,"E5 vs E4 on L2, HYP AUC",HYP,0 1 2,0.0044,-0.0020,0.0112,0.0000,no
+Exploratory,E5 vs E4 on L3,macro,0 1 2,0.0020,0.0000,0.0041,0.0000,yes
+Exploratory,"E5 vs E4 on L3, NORM AUC",NORM,0 1 2,0.0026,0.0005,0.0049,0.0000,yes
+Exploratory,"E5 vs E4 on L3, MI AUC",MI,0 1 2,0.0022,-0.0009,0.0052,0.0000,no
+Exploratory,"E5 vs E4 on L3, STTC AUC",STTC,0 1 2,0.0033,0.0005,0.0061,0.0000,yes
+Exploratory,"E5 vs E4 on L3, CD AUC",CD,0 1 2,0.0017,-0.0023,0.0058,0.0000,no
+Exploratory,"E5 vs E4 on L3, HYP AUC",HYP,0 1 2,0.0001,-0.0062,0.0066,0.0000,no
+Exploratory,E5 vs E4 on L12,macro,0 1 2,0.0034,0.0016,0.0055,0.0000,yes
+Exploratory,"E5 vs E4 on L12, NORM AUC",NORM,0 1 2,0.0048,0.0026,0.0071,0.0000,yes
+Exploratory,"E5 vs E4 on L12, MI AUC",MI,0 1 2,0.0019,-0.0011,0.0050,0.0000,no
+Exploratory,"E5 vs E4 on L12, STTC AUC",STTC,0 1 2,0.0038,0.0011,0.0063,0.0000,yes
+Exploratory,"E5 vs E4 on L12, CD AUC",CD,0 1 2,0.0045,0.0007,0.0084,0.0000,yes
+Exploratory,"E5 vs E4 on L12, HYP AUC",HYP,0 1 2,0.0022,-0.0029,0.0078,0.0000,no
