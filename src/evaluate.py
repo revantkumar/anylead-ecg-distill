@@ -23,7 +23,8 @@ is an earlier pick or one of the candidates is a copy of it, so no training run 
 patients: the same resamples of the fold's patients are used for every model, drawn once with a fixed
 seed and saved in results/. Each model name is a run name without its seed (E5 means E5_s0, E5_s1,
 E5_s2). Seed k of A is paired with seed k of B, and the differences are averaged over the seeds within
-each resample. The 95% interval is the 2.5th to 97.5th percentile over the resamples.
+each resample. The 95% interval is the 2.5th to 97.5th percentile over the resamples. Each test adds a
+row to results/bootstrap_fold<f>.csv, or to the file --csv names (README step 6 uses this).
 """
 import argparse
 import filecmp
@@ -243,7 +244,7 @@ def resamples(meta_f, results_dir, fold, n_boot, boot_seed):
     return out
 
 
-def bootstrap(data_dir, results_dir, models, sets, seeds, fold, name, margin, n_boot, boot_seed):
+def bootstrap(data_dir, results_dir, models, sets, seeds, fold, name, margin, n_boot, boot_seed, csv=None):
     meta_f = labels(data_dir, fold)
     rs = resamples(meta_f, results_dir, fold, n_boot, boot_seed)
     everything = np.arange(len(meta_f))
@@ -277,7 +278,7 @@ def bootstrap(data_dir, results_dir, models, sets, seeds, fold, name, margin, n_
         print(f"  {label(models[0], sets[0])} minus {label(models[1], sets[1])}: {point:+.4f}, "
               f"95% interval {lo:+.4f} to {hi:+.4f}")
         print(f"  Lower end above {margin:+.2f}: {'yes' if holds else 'no'}")
-    out = os.path.join(results_dir, f"bootstrap_fold{fold}.csv")
+    out = csv or os.path.join(results_dir, f"bootstrap_fold{fold}.csv")
     pd.DataFrame([row]).to_csv(out, mode="a", header=not os.path.exists(out), index=False, float_format="%.4f")
     print(f"  added to {out}")
 
@@ -301,6 +302,7 @@ def main():
     p.add_argument("--margin", type=float, default=0.0, help="the difference must have its lower end above this")
     p.add_argument("--n_boot", type=int, default=1000)
     p.add_argument("--boot_seed", type=int, default=0)
+    p.add_argument("--csv", help="the file --bootstrap adds its row to (default results/bootstrap_fold<fold>.csv)")
     a = p.parse_args()
     if a.flags:
         return flags(a.results, a.flags)
@@ -318,7 +320,7 @@ def main():
             p.error("--bootstrap takes one or two models and needs --set, e.g. --bootstrap E3 E2_L1 --set L1")
         sets = [a.lead_set, a.set_b or a.lead_set][:len(a.bootstrap)]
         return bootstrap(a.data, a.results, a.bootstrap, sets, a.seeds, a.fold, a.metric, a.margin,
-                         a.n_boot, a.boot_seed)
+                         a.n_boot, a.boot_seed, a.csv)
     if not a.runs:
         p.error("name at least one run, e.g. E1_s0")
 

@@ -27,6 +27,7 @@ src/
   plot_gap.py       the lead-reduction gap figure (fold 10, E1 and E2, seed 0; first drawn for the milestone)
   plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
+  mi_gain.py        where the teacher's MI gain on lead I comes from, and where on the beat E4 and E5 look
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
   plot_method.py    the method diagram: one training step of the any-lead model with the teacher
   bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
@@ -293,6 +294,37 @@ for S in L1 L2 L3 L12; do
 done
 ```
 
+**6. Two more seeds, a check made afterwards** (about 2 hours). Seeds 3 and 4 of every model train at
+the setting seed 0 uses, and H1, H2 and H3 are tested again on all five seeds. The fold-10 results
+were already known when this was decided, so it is reported apart from the planned tests: its rows go
+to `results/bootstrap_fold10_5seeds.csv`, and `bootstrap_fold10.csv` stays as it was.
+
+```bash
+caffeinate -i sh -c '
+export PYTHONUNBUFFERED=1;
+for s in 3 4; do
+  python src/train.py --run E1_s$s --kind teacher --seed $s $(python src/evaluate.py --flags E1_s0);
+  python src/cache_teacher.py --seed $s;
+done;
+for s in 3 4; do
+  python src/train.py --run E4_s$s --kind anylead --seed $s $(python src/evaluate.py --flags E4_s0);
+  python src/train.py --run E5_s$s --kind anylead --seed $s $(python src/evaluate.py --flags E5_s0) --teacher_logits data/teacher_logits_s$s.npy;
+done;
+for s in 3 4; do
+  python src/train.py --run E3_s$s --kind specialist --lead_set L1 --seed $s $(python src/evaluate.py --flags E3_s0) --teacher_logits data/teacher_logits_s$s.npy;
+  for S in L1 L2 L3; do python src/train.py --run E2_${S}_s$s --kind specialist --lead_set $S --seed $s $(python src/evaluate.py --flags E2_${S}_s0); done;
+done' 2>&1 | tee results/log_step6.txt
+```
+
+```bash
+sh -c '
+B="--seeds 0 1 2 3 4 --csv results/bootstrap_fold10_5seeds.csv --fold 10";
+python src/evaluate.py --bootstrap E3 E2_L1 --set L1 $B;
+for S in L1 L2 L3; do python src/evaluate.py --bootstrap E5 E2_$S --set $S --margin -0.01 $B; done;
+python src/evaluate.py --bootstrap E5 E1 --set L12 --margin -0.01 $B;
+python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee results/log_step6_tests.txt
+```
+
 ## Figures, tables and error analysis
 
 Run these after step 5. They read the frozen predictions: the first rewrites results/scores_fold9.csv
@@ -304,6 +336,7 @@ python src/plot_results.py             # main figure, result, test and per-class
 python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on lead I, and the MI gain by location
 python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" \
   --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
+python src/mi_gain.py --saliency       # where the teacher's MI gain on lead I comes from (a few minutes)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
@@ -315,13 +348,16 @@ python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagn
 the second `mi_cases.py` command does for the report, name the case (`--strip`), choose a few seconds
 (`--window`) and mark what you see, as lead, time in seconds and text (`--mark`).
 
-The files results/log_step*.txt hold the printed output of steps 1 to 5 of the tuning and final runs.
+The files results/log_step*.txt hold the printed output of steps 1 to 6 of the tuning and final runs.
 The end of log_step5_extra.txt holds the output of `plot_results.py` and `mi_cases.py`, rerun with
 the committed code.
 
 `figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
 the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,
 so `mi_cases.py` never overwrites it.
+
+`mi_gain.py` splits H3's gain (E5 minus E4, MI on lead I) exactly over the fold-10 ECGs, by groups
+chosen after the result was known, so it is exploratory; its docstring explains the split.
 
 ## Naming runs
 
