@@ -16,7 +16,7 @@ E5 seed 0 scores lowest on lead I, as the plan says, and writes to figures/:
                            by default the lowest-scored inferior MI that E5 catches once lead II is added
     mi_by_location.csv     by MI location (inferior, anterior, both, or lateral or posterior only, which
                            together cover every MI ECG once): the MI output's AUC on lead I for E4 and E5 and their
-                           difference (where the teacher's MI gain comes from), and the share of MI
+                           difference (how the teacher's MI gain splits by location), and the share of MI
                            ECGs that E5 flags on each lead set at a 10% false-alarm rate set on fold 9
 
 The likely reason for each miss (location, weak label, or hard even with 12 leads) is a judgement made
@@ -158,7 +158,7 @@ def main():
     cases_df = pd.DataFrame(out_rows)
     cases_df.to_csv(os.path.join(a.out, "mi_cases.csv"), index=False, float_format="%.3f")
 
-    # 2. By MI location: where the teacher's gain on lead I comes from, and what each lead set catches
+    # 2. By MI location: how the teacher's gain on lead I splits, and what each lead set catches
     rs = resamples(meta_f, a.results, 10, 1000, 0)
     sub = [set(s) for s in subclasses]
     groups = {"inferior, not anterior": np.array(["IMI" in s and "AMI" not in s for s in sub]),   # together these

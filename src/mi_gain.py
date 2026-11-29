@@ -26,6 +26,7 @@ Writes to figures/:
                          AUC for the group, the change with its 95% interval, and the group's
                          contribution to the whole gain with its interval
     mi_gain_split.png    each group's own change for the main splits; the whole gain is their average
+                         weighted by group size
     mi_gain_contrasts.csv every pair of groups within a split: the difference of their changes on the
                          same resamples, with its 95% interval. Compare groups this way, not by which
                          group's interval includes 0.
@@ -322,7 +323,7 @@ def main():
     pd.set_option("display.width", 200)
     print(f"E5 minus E4, MI output's AUC on lead I, seeds {' '.join(map(str, a.seeds))}: {total:+.4f} "
           f"(95% interval {out_rows[0]['change_ci_low']:+.4f} to {out_rows[0]['change_ci_high']:+.4f}).")
-    print("Where it comes from (the groups of each split add up to it; exploratory):")
+    print("How it splits over the ECGs (the contributions of each split add up to it; exploratory):")
     cols = ["side", "split", "group", "n_ecgs", "change", "change_ci_low", "change_ci_high", "contribution"]
     print(df[df.side != "both"][cols].to_string(index=False, float_format=lambda v: f"{v:+.4f}"))
     print("\nGroup against group within a split (a minus b, change in MI AUC, same resamples; exploratory):")

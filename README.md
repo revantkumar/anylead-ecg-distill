@@ -294,10 +294,11 @@ for S in L1 L2 L3 L12; do
 done
 ```
 
-**6. Two more seeds, a check made afterwards** (about 2 hours). Seeds 3 and 4 of every model except
-E6 (the mask ablation, seed 0 only) train at the setting seed 0 uses, and H1, H2 and H3 are tested again on all five seeds. The fold-10 results
-were already known when this was decided, so it is reported apart from the planned tests: its rows go
-to `results/bootstrap_fold10_5seeds.csv`, and `bootstrap_fold10.csv` stays as it was.
+**6. Two more seeds, a check made afterwards** (about 1.5 hours). Seeds 3 and 4 of every model except
+E6 (the mask ablation, seed 0 only) train at the setting seed 0 uses, and H1, H2 and H3 are tested
+again on all five seeds. The fold-10 results were already known when this was decided, so it is
+reported apart from the planned tests: its rows go to `results/bootstrap_fold10_5seeds.csv`, and
+`bootstrap_fold10.csv` stays as it was.
 
 ```bash
 caffeinate -i sh -c '
@@ -349,8 +350,8 @@ the second `mi_cases.py` command does for the report, name the case (`--strip`),
 (`--window`) and mark what you see, as lead, time in seconds and text (`--mark`).
 
 The files results/log_step*.txt hold the printed output of steps 1 to 6 of the tuning and final runs.
-The end of log_step5_extra.txt holds the output of `plot_results.py` and `mi_cases.py`, rerun with
-the committed code.
+The end of log_step5_extra.txt holds the figures block's output: `plot_results.py` and `mi_cases.py`,
+rerun with the committed code, then `plot_dataset.py` and `bn_check.py`.
 
 `figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
 the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,
