@@ -28,6 +28,7 @@ src/
   plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   mi_gain.py        how the teacher's MI gain on lead I splits over the ECGs, and where on the beat E4 and E5 look
+  mi_confirm.py     the preregistered fold-9 check of the two MI-gain findings
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
   plot_method.py    the method diagram: one training step of the any-lead model with the teacher
   bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
@@ -338,6 +339,7 @@ python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on
 python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" \
   --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
 python src/mi_gain.py --saliency       # how the teacher's MI gain on lead I splits over the ECGs (a few minutes)
+python src/mi_confirm.py               # the preregistered fold-9 check of the two MI-gain findings
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
@@ -359,7 +361,10 @@ so `mi_cases.py` never overwrites it.
 
 `mi_gain.py` splits H3's gain (E5 minus E4, MI on lead I) exactly over the fold-10 ECGs, by groups
 chosen after the result was known, so it is exploratory; its docstring explains the split. Compare
-groups with `figures/mi_gain_contrasts.csv`, which tests each pair directly.
+groups with `figures/mi_gain_contrasts.csv`, which tests each pair directly. `mi_confirm.py` tests the
+two contrasts found there (ST/T changes, conduction disturbance) again on fold 9, as written down in
+the plan before it ran. Fold 9 was used to tune the models, so a confirmation there supports the
+findings without being fully independent.
 
 ## Naming runs
 
