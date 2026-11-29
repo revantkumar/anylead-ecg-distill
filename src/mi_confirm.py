@@ -1,6 +1,6 @@
 """The preregistered check of the two MI-gain findings on fold 9 (plan: Results; written before it ran).
 
-    python src/mi_confirm.py              # fold 9, seeds 0-2 (about a minute)
+    python src/mi_confirm.py              # fold 9, seeds 0-2 (a few seconds)
     python src/mi_confirm.py --fold 10    # the same two contrasts on fold 10, where they were found
 
 mi_gain.py found two contrasts on fold 10 after H3 was known. Among the ECGs with no MI, those with ST/T

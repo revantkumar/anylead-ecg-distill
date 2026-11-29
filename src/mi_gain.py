@@ -120,7 +120,7 @@ def split_figure(df, total, counts, n_seeds, out):
         ax.set_title(titles[side].format(n=counts[side]), loc="left", fontsize=10, color=INK)
         ax.set_xlabel("the group's change in MI AUC (95% interval)")
         ax.xaxis.set_major_locator(MultipleLocator(0.01))
-        ax.xaxis.set_major_formatter(lambda v, _: "0" if abs(v) < 1e-12 else f"{v:+.2f}")
+        ax.xaxis.set_major_formatter(lambda v, _: "0" if abs(v) < 1e-12 else f"{v:+.2f}".replace("-", "\u2212"))
         style(ax)
         ax.grid(False, axis="y")
         ax.grid(axis="x", color=GRID, lw=0.8)
