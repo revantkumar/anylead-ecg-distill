@@ -1,0 +1,4 @@
+test,comparison,prediction,n_with,n_without,change_with,change_without,difference,ci95_low,ci95_high,ci975_low,ci975_high,confirmed
+context,"whole MI gain on lead I, E5 minus E4",,540,1606,,,0.0079,0.0018,0.0135,0.0008,0.0148,
+C1,no-MI ECGs with ST/T changes minus without,above 0,383,1223,0.0159,0.0054,0.0104,0.0000,0.0208,-0.0009,0.0223,no
+C2,no-MI ECGs with a conduction disturbance minus without,below 0,310,1296,0.0007,0.0097,-0.0090,-0.0182,0.0003,-0.0192,0.0019,no
