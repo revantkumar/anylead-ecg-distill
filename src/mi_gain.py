@@ -1,4 +1,4 @@
-"""Where the teacher's MI gain on lead I comes from (H3), and what it changes in the model.
+"""How the teacher's MI gain on lead I (H3) splits over the test ECGs, and what it changes in the model.
 
     python src/mi_gain.py                  # the split of the gain, from the saved predictions (seconds)
     python src/mi_gain.py --saliency       # also where on the heartbeat E4 and E5 look (a few minutes)
@@ -25,12 +25,17 @@ Writes to figures/:
     mi_gain_split.csv    one row per group of each split: its ECGs and share of its side, E4's and E5's
                          AUC for the group, the change with its 95% interval, and the group's
                          contribution to the whole gain with its interval
-    mi_gain_split.png    the contributions of the main splits
+    mi_gain_split.png    each group's own change for the main splits; the whole gain is their average
+    mi_gain_contrasts.csv every pair of groups within a split: the difference of their changes on the
+                         same resamples, with its 95% interval. Compare groups this way, not by which
+                         group's interval includes 0.
     mi_gain_teacher.csv  how closely each lead-I model's MI scores follow its own teacher seed's 12-lead
                          MI scores (Spearman rank correlation over the fold-10 ECGs)
     mi_saliency.csv/.png with --saliency: gradient times input of the MI output on lead I, lined up on
                          each beat's R peak; the share of its size in four parts of the beat, for MI
-                         ECGs and for no-MI ECGs with ST/T changes
+                         ECGs and for no-MI ECGs with ST/T changes. The parts are fixed windows at
+                         100 Hz, not adjusted for heart rate, and differ in width, so compare E4 with
+                         E5 within a part.
 """
 import argparse
 import ast
@@ -85,7 +90,7 @@ SHOWN_AS = {("MI", "100"): "label likelihood 100", ("MI", "50 or 80"): "likeliho
             ("no MI", "with CD"): "with conduction disturbance", ("no MI", "without CD"): "without conduction dist."}
 
 
-def split_figure(df, total, counts, out):
+def split_figure(df, total, counts, n_seeds, out):
     shown = [("MI", "label likelihood"), ("MI", "teacher on 12 leads"),
              ("no MI", "teacher on 12 leads"), ("no MI", "ST/T changes"), ("no MI", "hypertrophy"),
              ("no MI", "conduction disturbance")]
@@ -99,9 +104,8 @@ def split_figure(df, total, counts, out):
                 continue
             sub = df[(df.side == side) & (df.split == split)]
             for _, r in sub.iterrows():
-                ax.barh(y, r.contribution, height=0.62, color=COLOR["E5"], zorder=2)
-                ax.errorbar(r.contribution, y, xerr=[[r.contribution - r.contribution_ci_low],
-                                                     [r.contribution_ci_high - r.contribution]],
+                ax.barh(y, r.change, height=0.62, color=COLOR["E5"], zorder=2)
+                ax.errorbar(r.change, y, xerr=[[r.change - r.change_ci_low], [r.change_ci_high - r.change]],
                             fmt="none", ecolor=INK, elinewidth=1, capsize=0, zorder=3)
                 ticks.append(y)
                 names.append(f"{SHOWN_AS.get((side, r.group), r.group)} ({r.n_ecgs:,})")
@@ -113,15 +117,17 @@ def split_figure(df, total, counts, out):
         ax.set_yticks(ticks, names, fontsize=8)
         ax.set_ylim(y - 0.4, -1.4)
         ax.set_title(titles[side].format(n=counts[side]), loc="left", fontsize=10, color=INK)
-        ax.set_xlabel("contribution to the gain (95% interval)")
-        ax.xaxis.set_major_locator(MultipleLocator(0.005))
-        ax.xaxis.set_major_formatter(lambda v, _: "0" if abs(v) < 1e-12 else f"{v:+.3f}")
+        ax.set_xlabel("the group's change in MI AUC (95% interval)")
+        ax.xaxis.set_major_locator(MultipleLocator(0.01))
+        ax.xaxis.set_major_formatter(lambda v, _: "0" if abs(v) < 1e-12 else f"{v:+.2f}")
         style(ax)
         ax.grid(False, axis="y")
         ax.grid(axis="x", color=GRID, lw=0.8)
-    fig.text(0.01, 0.01, "The gain is E5's minus E4's MI AUC on lead I. Each block's groups add up to the whole "
-             "gain. Groups chosen after the result, so exploratory. Mean of 3 seeds.", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.text(0.01, 0.01, "Each bar is E5's minus E4's MI AUC on lead I for one group, against every ECG of the "
+             "other side; the dashed line is the whole gain, the average over each side.\nGroups chosen after "
+             f"the result, so exploratory; compare groups with mi_gain_contrasts.csv. Mean of {n_seeds} seeds.",
+             fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(out, dpi=200)
     plt.close(fig)
 
@@ -287,7 +293,23 @@ def main():
         if abs(part.contribution.sum() - total) > 1e-9:
             raise SystemExit(f"{side}, {split}: the contributions do not add up to the whole gain")
     df.to_csv(os.path.join(a.out, "mi_gain_split.csv"), index=False, float_format="%.4f")
-    split_figure(df, total, {"MI": int(pos.sum()), "no MI": int(neg.sum())}, os.path.join(a.out, "mi_gain_split.png"))
+    split_figure(df, total, {"MI": int(pos.sum()), "no MI": int(neg.sum())}, len(a.seeds),
+                 os.path.join(a.out, "mi_gain_split.png"))
+
+    # Every pair of groups within a split, compared directly on the same resamples
+    c_rows = []
+    for side, split, groups in splits:
+        j, keep = (0, pos) if side == "MI" else (1, neg)
+        names = list(groups)
+        for x in range(len(names)):
+            for y in range(x + 1, len(names)):
+                ga, gb = groups[names[x]] & keep, groups[names[y]] & keep
+                diff = [bt[j][ga[r[keep[r]]]].mean() - bt[j][gb[r[keep[r]]]].mean() for bt, r in zip(boot, rs)]
+                c_rows.append({"side": side, "split": split, "group_a": names[x], "group_b": names[y],
+                               "difference": full[j][ga[keep]].mean() - full[j][gb[keep]].mean(),
+                               "ci_low": np.percentile(diff, 2.5), "ci_high": np.percentile(diff, 97.5)})
+    c_df = pd.DataFrame(c_rows)
+    c_df.to_csv(os.path.join(a.out, "mi_gain_contrasts.csv"), index=False, float_format="%.4f")
 
     # How closely each lead-I model's MI scores follow its own teacher seed's (E2 and E4 never saw it)
     t_rows = []
@@ -303,11 +325,13 @@ def main():
     print("Where it comes from (the groups of each split add up to it; exploratory):")
     cols = ["side", "split", "group", "n_ecgs", "change", "change_ci_low", "change_ci_high", "contribution"]
     print(df[df.side != "both"][cols].to_string(index=False, float_format=lambda v: f"{v:+.4f}"))
+    print("\nGroup against group within a split (a minus b, change in MI AUC, same resamples; exploratory):")
+    print(c_df.to_string(index=False, float_format=lambda v: f"{v:+.4f}"))
     print(f"\nThe teacher flags {int((flagged & pos).sum())} of {int(pos.sum())} MI ECGs and "
           f"{int((flagged & neg).sum())} of {int(neg.sum())} no-MI ECGs at a 10% false-alarm rate set on fold 9.")
     print("\nSpearman correlation of each lead-I model's MI scores with its teacher seed's 12-lead MI scores:")
     print(t_df.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
-    saved = "mi_gain_split.csv/.png, mi_gain_teacher.csv"
+    saved = "mi_gain_split.csv/.png, mi_gain_contrasts.csv, mi_gain_teacher.csv"
     if a.saliency:
         sal = saliency(a, meta, meta_f, {"ECGs with MI": pos, "ECGs with ST/T changes, no MI": neg & has["STTC"]})
         print("\nShare of |gradient × input| of the MI output on lead I, by part of the beat (mean over seeds):")
