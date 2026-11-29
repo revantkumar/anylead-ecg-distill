@@ -1,0 +1,7 @@
+model_a,set_a,model_b,set_b,metric,fold,seeds,estimate,ci_low,ci_high,margin,lower_end_above_margin,resamples,skipped
+E3,L1,E2_L1,L1,macro,10,0 1 2 3 4,0.0029,0.0008,0.0050,0.0000,yes,1000,0
+E5,L1,E2_L1,L1,macro,10,0 1 2 3 4,0.0017,-0.0009,0.0043,-0.0100,yes,1000,0
+E5,L2,E2_L2,L2,macro,10,0 1 2 3 4,0.0001,-0.0023,0.0024,-0.0100,yes,1000,0
+E5,L3,E2_L3,L3,macro,10,0 1 2 3 4,0.0020,-0.0001,0.0043,-0.0100,yes,1000,0
+E5,L12,E1,L12,macro,10,0 1 2 3 4,0.0004,-0.0012,0.0020,-0.0100,yes,1000,0
+E5,L1,E4,L1,MI,10,0 1 2 3 4,0.0092,0.0034,0.0154,0.0000,yes,1000,0

@@ -113,14 +113,14 @@ def split_figure(df, total, counts, out):
         ax.set_yticks(ticks, names, fontsize=8)
         ax.set_ylim(y - 0.4, -1.4)
         ax.set_title(titles[side].format(n=counts[side]), loc="left", fontsize=10, color=INK)
-        ax.set_xlabel("contribution to E5's MI AUC gain on lead I (95% interval)")
+        ax.set_xlabel("contribution to the gain (95% interval)")
         ax.xaxis.set_major_locator(MultipleLocator(0.005))
         ax.xaxis.set_major_formatter(lambda v, _: "0" if abs(v) < 1e-12 else f"{v:+.3f}")
         style(ax)
         ax.grid(False, axis="y")
         ax.grid(axis="x", color=GRID, lw=0.8)
-    fig.text(0.01, 0.01, "Each block's groups add up to the whole gain. Groups chosen after the result, so "
-             "exploratory. Mean of 3 seeds.", fontsize=8, color=MUTED)
+    fig.text(0.01, 0.01, "The gain is E5's minus E4's MI AUC on lead I. Each block's groups add up to the whole "
+             "gain. Groups chosen after the result, so exploratory. Mean of 3 seeds.", fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(out, dpi=200)
     plt.close(fig)

@@ -1,0 +1,17 @@
+model,ecgs,n_ecgs,part,seconds,share,sd_over_seeds
+E4,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2382,0.0075
+E4,ECGs with MI,550,QRS,-0.06 to +0.06,0.3044,0.0097
+E4,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1628,0.0083
+E4,ECGs with MI,550,T wave,+0.21 to +0.50,0.2946,0.0167
+E5,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2442,0.0033
+E5,ECGs with MI,550,QRS,-0.06 to +0.06,0.3007,0.0133
+E5,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1679,0.0056
+E5,ECGs with MI,550,T wave,+0.21 to +0.50,0.2872,0.0118
+E4,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2340,0.0118
+E4,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.3030,0.0065
+E4,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1748,0.0098
+E4,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2883,0.0175
+E5,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2417,0.0039
+E5,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.2992,0.0131
+E5,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1802,0.0069
+E5,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2789,0.0119
