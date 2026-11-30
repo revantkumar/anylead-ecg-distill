@@ -29,7 +29,7 @@ src/
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   mi_gain.py        how the teacher's MI gain on lead I splits over the ECGs, and where on the beat E4 and E5 look
   mi_confirm.py     the preregistered fold-9 check of the two MI-gain findings
-  extra_tests.py    numbers no other script prints: corrected intervals, seeds 3-4 alone, settings, curves
+  extra_tests.py    corrected intervals, seeds 3-4 alone, tuning settings, curve rule, hypertrophy contrast
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
   plot_method.py    the method diagram: one training step of the any-lead model with the teacher
   bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
@@ -331,12 +331,13 @@ python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee res
 
 ## Figures, tables and error analysis
 
-Run these after step 5. Most use the finished runs, whose predictions and checkpoints are not in git,
-so a new reader must train them first; retraining, on `mps` or any other device, gives close but not
-bit-identical numbers. `plot_method.py`, `plot_classes.py` and `plot_dataset.py` need no runs.
-The first rewrites results/scores_fold9.csv for the final seed-0 runs, and the rest write to figures/,
-except that `bn_check.py` writes results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9
-resamples in results/ on its first run.
+Run these after step 5, and `extra_tests.py` after step 6. Most use the finished runs, whose
+predictions and checkpoints are not in git, so a new reader must train them first; retraining, on
+`mps` or any other device, gives close but not bit-identical numbers. `plot_method.py`,
+`plot_classes.py` and `plot_dataset.py` need no runs. The first rewrites results/scores_fold9.csv for
+the final seed-0 runs, and the rest write to figures/, except that `bn_check.py` writes
+results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9 resamples in results/ on its first
+run.
 
 ```bash
 python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0   # fold-9 scores, final runs
