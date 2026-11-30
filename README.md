@@ -360,8 +360,8 @@ the second `mi_cases.py` command does for the report, name the case (`--strip`),
 (`--window`) and mark what you see, as lead, time in seconds and text (`--mark`).
 
 The files results/log_step*.txt hold the printed output of steps 1 to 6 of the tuning and final runs.
-The end of log_step5_extra.txt holds the figures block's output: `plot_results.py` and `mi_cases.py`,
-rerun with the committed code, then `plot_dataset.py` and `bn_check.py`.
+The end of log_step5_extra.txt holds part of the figures block's output: `plot_results.py` and
+`mi_cases.py`, rerun with the committed code, then `plot_dataset.py` and `bn_check.py`.
 
 `figures/mi_case_tags.csv` holds the likely reason for each of the ten misses, decided by looking at
 the strips with the reports: location, weak label, or hard even with 12 leads. It is written by hand,

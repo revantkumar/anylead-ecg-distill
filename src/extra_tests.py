@@ -90,7 +90,7 @@ def settings(a, meta):
 
 
 def curves(a):
-    rows, seen = [], {}
+    rows = []
     for run in sorted(os.listdir(a.results)):
         path = os.path.join(a.results, run, "history.json")
         if not os.path.exists(path):
