@@ -86,6 +86,9 @@ def main():
         print(f"    95% interval {r['ci95_low']:+.4f} to {r['ci95_high']:+.4f}; corrected 97.5% interval "
               f"{r['ci975_low']:+.4f} to {r['ci975_high']:+.4f}; predicted {r['prediction']}: "
               f"confirmed {r['confirmed']}")
+    if a.fold != 9:
+        print(f"Fold {a.fold} is not the preregistered check: on fold 10, where the two contrasts were found, "
+              "'confirmed' only repeats them.")
     print(f"saved {out}")
 
 

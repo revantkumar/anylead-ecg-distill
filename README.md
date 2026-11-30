@@ -330,7 +330,8 @@ python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee res
 ## Figures, tables and error analysis
 
 Run these after step 5. They read the frozen predictions: the first rewrites results/scores_fold9.csv
-for the final seed-0 runs, and the rest write to figures/.
+for the final seed-0 runs, and the rest write to figures/, except that `bn_check.py` writes
+results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9 resamples in results/ on its first run.
 
 ```bash
 python src/evaluate.py E1_s0 E2_L1_s0 E2_L2_s0 E2_L3_s0 E3_s0 E4_s0 E5_s0 E6_s0   # fold-9 scores, final runs
