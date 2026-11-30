@@ -17,7 +17,8 @@ runs' history.json, and writes to figures/:
                             over seeds (the .tex holds the AUC rows)
 
 The .tex files hold table rows only (columns separated by &), so they drop into the report's own
-table environment. They keep 4 decimals, as bootstrap_fold10.csv does, so no number is rounded twice. Intervals that bootstrap_fold10.csv does not hold (average precision, and MI by
+table environment. They keep 4 decimals, as bootstrap_fold10.csv does, so no number is rounded twice.
+Intervals that bootstrap_fold10.csv does not hold (average precision, and MI by
 location for one model) come from the same saved resamples, with the three seeds averaged within
 each resample. Fold 10 is the test set: this script only reads finished runs and re-chooses nothing.
 """

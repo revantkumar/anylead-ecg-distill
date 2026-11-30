@@ -67,7 +67,7 @@ cd ../..
 
 If the download stops partway, rerun the `curl` line with `-C -` added to pick up where it stopped.
 
-**3. Build the cached dataset** (a few minutes). Every line it prints should say OK.
+**3. Build the cached dataset** (a few minutes). Every check line it prints should say OK.
 
 ```bash
 python src/prepare_data.py --raw data/raw --out data
@@ -142,8 +142,9 @@ teacher's own uncertainty. Watch `"kl"` instead.
 
 ## Tuning and final runs
 
-Every model tries nine settings on seed 0 and keeps the one with the best fold-9 macro-AUC (never
-fold 10). The winner is copied to the seed-0 name, and seeds 1 and 2 train at the same setting.
+Every model except E6, which reuses E5's setting, tries nine settings on seed 0 and keeps the one
+with the best fold-9 macro-AUC (never fold 10). The winner is copied to the seed-0 name, and seeds 1
+and 2 train at the same setting.
 Label-only models (E1, E2, E4) try learning rates 0.003, 0.01 and 0.03 with weight decays 0.001,
 0.01 and 0.1. Models with the teacher (E3, E5) keep the setting of their label-only version (the L1
 specialist, E4) and try alpha 0.5, 0.7 and 0.9 with T 1, 2 and 4. Student seed s learns from teacher
@@ -329,8 +330,9 @@ python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee res
 
 ## Figures, tables and error analysis
 
-Run these after step 5. They use the finished runs, whose predictions and checkpoints are not in git,
-so a new reader must train them first; training on `mps` gives close but not bit-identical numbers.
+Run these after step 5. Most use the finished runs, whose predictions and checkpoints are not in git,
+so a new reader must train them first; retraining, on `mps` or any other device, gives close but not
+bit-identical numbers. `plot_method.py`, `plot_classes.py` and `plot_dataset.py` need no runs.
 The first rewrites results/scores_fold9.csv for the final seed-0 runs, and the rest write to figures/,
 except that `bn_check.py` writes results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9
 resamples in results/ on its first run.
