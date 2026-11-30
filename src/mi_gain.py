@@ -28,15 +28,18 @@ Writes to figures/:
     mi_gain_split.png    each group's own change for the main splits; the whole gain is their average
                          weighted by group size
     mi_gain_contrasts.csv every pair of groups within a split: the difference of their changes on the
-                         same resamples, with its 95% interval. Compare groups this way, not by which
-                         group's interval includes 0.
+                         same resamples, with its 95% interval and the interval corrected for testing
+                         every contrast in the file (Bonferroni). Compare groups this way, not by
+                         which group's interval includes 0.
     mi_gain_teacher.csv  how closely each lead-I model's MI scores follow its own teacher seed's 12-lead
                          MI scores (Spearman rank correlation over the fold-10 ECGs)
     mi_saliency.csv/.png with --saliency: gradient times input of the MI output on lead I, lined up on
                          each beat's R peak; the share of its size in four parts of the beat, for MI
                          ECGs and for no-MI ECGs with ST/T changes. The parts are fixed windows at
                          100 Hz, not adjusted for heart rate, and differ in width, so compare E4 with
-                         E5 within a part.
+                         E5 within a part. One more row covers the end of the QRS and the J point
+                         (+0.03 to +0.08 s), a window chosen after seeing the figure. Each seed's share
+                         is listed too.
 """
 import argparse
 import ast
@@ -59,6 +62,7 @@ MI = 1                                                       # the MI column of 
 OTHER = {"STTC": "ST/T changes", "CD": "conduction disturbance", "HYP": "hypertrophy", "NORM": "normal"}
 WINDOW = np.arange(-30, 51)                                  # samples around the R peak: -0.30 s to +0.50 s
 PARTS = [("P wave and PR", -30, -7), ("QRS", -6, 6), ("ST segment", 7, 20), ("T wave", 21, 50)]
+JPOINT = ("end of QRS and J point (window chosen after seeing the figure)", 3, 8)   # in the table only
 
 
 def ranks_won(z, mine, theirs):
@@ -177,12 +181,13 @@ def saliency(a, meta, meta_f, groups):
         profiles["beat", g] = per_ecg(lead_i * upright[:, None], keep)
         n_g = sum(1 for i in np.where(keep)[0] if len(peaks[i]))
         for m in ("E4", "E5"):
-            shares = np.array([[profiles[m, k, g][(WINDOW >= lo) & (WINDOW <= hi)].sum() for _, lo, hi in PARTS]
-                               for k in a.seeds])
-            for j, (part, lo, hi) in enumerate(PARTS):
+            shares = np.array([[profiles[m, k, g][(WINDOW >= lo) & (WINDOW <= hi)].sum()
+                                for _, lo, hi in PARTS + [JPOINT]] for k in a.seeds])
+            for j, (part, lo, hi) in enumerate(PARTS + [JPOINT]):
                 rows.append({"model": m, "ecgs": g, "n_ecgs": n_g, "part": part,
                              "seconds": f"{lo / 100:+.2f} to {hi / 100:+.2f}", "share": shares[:, j].mean(),
-                             "sd_over_seeds": shares[:, j].std(ddof=1) if len(a.seeds) > 1 else np.nan})
+                             "sd_over_seeds": shares[:, j].std(ddof=1) if len(a.seeds) > 1 else np.nan,
+                             "per_seed": " ".join(f"{v:.4f}" for v in shares[:, j])})
     pd.DataFrame(rows).to_csv(os.path.join(a.out, "mi_saliency.csv"), index=False, float_format="%.4f")
 
     fig, axes = plt.subplots(2, len(groups), figsize=(11, 4.8), sharex=True, gridspec_kw={"height_ratios": [1, 2]})
@@ -298,7 +303,7 @@ def main():
                  os.path.join(a.out, "mi_gain_split.png"))
 
     # Every pair of groups within a split, compared directly on the same resamples
-    c_rows = []
+    c_rows, c_boot = [], []
     for side, split, groups in splits:
         j, keep = (0, pos) if side == "MI" else (1, neg)
         names = list(groups)
@@ -309,6 +314,10 @@ def main():
                 c_rows.append({"side": side, "split": split, "group_a": names[x], "group_b": names[y],
                                "difference": full[j][ga[keep]].mean() - full[j][gb[keep]].mean(),
                                "ci_low": np.percentile(diff, 2.5), "ci_high": np.percentile(diff, 97.5)})
+                c_boot.append(diff)
+    q = 100 * 0.05 / len(c_rows) / 2                       # Bonferroni over every contrast, two-sided
+    for row, diff in zip(c_rows, c_boot):
+        row["ci_low_corrected"], row["ci_high_corrected"] = np.percentile(diff, [q, 100 - q])
     c_df = pd.DataFrame(c_rows)
     c_df.to_csv(os.path.join(a.out, "mi_gain_contrasts.csv"), index=False, float_format="%.4f")
 

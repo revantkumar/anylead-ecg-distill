@@ -29,6 +29,7 @@ src/
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   mi_gain.py        how the teacher's MI gain on lead I splits over the ECGs, and where on the beat E4 and E5 look
   mi_confirm.py     the preregistered fold-9 check of the two MI-gain findings
+  extra_tests.py    numbers no other script prints: corrected intervals, seeds 3-4 alone, settings, curves
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
   plot_method.py    the method diagram: one training step of the any-lead model with the teacher
   bn_check.py       the batch-norm check on fold 9 for any-lead runs (a diagnostic)
@@ -345,6 +346,7 @@ python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --ma
   --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
 python src/mi_gain.py --saliency       # how the teacher's MI gain on lead I splits over the ECGs (a few minutes)
 python src/mi_confirm.py               # the preregistered fold-9 check of the two MI-gain findings
+python src/extra_tests.py              # corrected intervals, seeds 3-4 alone, settings, curves (after step 6)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
