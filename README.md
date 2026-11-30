@@ -347,7 +347,7 @@ python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --ma
   --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
 python src/mi_gain.py --saliency       # how the teacher's MI gain on lead I splits over the ECGs (a few minutes)
 python src/mi_confirm.py               # the preregistered fold-9 check of the two MI-gain findings
-python src/extra_tests.py              # corrected intervals, seeds 3-4 alone, settings, curves (after step 6)
+python src/extra_tests.py              # corrected intervals, seeds 3-4 alone, settings, curve rule, hypertrophy (after step 6)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
 python src/plot_gap.py                 # the lead-reduction gap figure, from the final seed-0 runs
