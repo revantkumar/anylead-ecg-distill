@@ -1,17 +1,21 @@
-model,ecgs,n_ecgs,part,seconds,share,sd_over_seeds
-E4,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2382,0.0075
-E4,ECGs with MI,550,QRS,-0.06 to +0.06,0.3044,0.0097
-E4,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1628,0.0083
-E4,ECGs with MI,550,T wave,+0.21 to +0.50,0.2946,0.0167
-E5,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2442,0.0033
-E5,ECGs with MI,550,QRS,-0.06 to +0.06,0.3007,0.0133
-E5,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1679,0.0056
-E5,ECGs with MI,550,T wave,+0.21 to +0.50,0.2872,0.0118
-E4,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2340,0.0118
-E4,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.3030,0.0065
-E4,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1748,0.0098
-E4,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2883,0.0175
-E5,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2417,0.0039
-E5,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.2992,0.0131
-E5,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1802,0.0069
-E5,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2789,0.0119
+model,ecgs,n_ecgs,part,seconds,share,sd_over_seeds,per_seed
+E4,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2382,0.0075,0.2306 0.2383 0.2456
+E4,ECGs with MI,550,QRS,-0.06 to +0.06,0.3044,0.0097,0.3098 0.2933 0.3103
+E4,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1628,0.0083,0.1715 0.1549 0.1620
+E4,ECGs with MI,550,T wave,+0.21 to +0.50,0.2946,0.0167,0.2881 0.3135 0.2821
+E4,ECGs with MI,550,end of QRS and J point (window chosen after seeing the figure),+0.03 to +0.08,0.0920,0.0069,0.0965 0.0954 0.0841
+E5,ECGs with MI,550,P wave and PR,-0.30 to -0.07,0.2442,0.0033,0.2408 0.2446 0.2473
+E5,ECGs with MI,550,QRS,-0.06 to +0.06,0.3007,0.0133,0.3033 0.3126 0.2862
+E5,ECGs with MI,550,ST segment,+0.07 to +0.20,0.1679,0.0056,0.1743 0.1638 0.1658
+E5,ECGs with MI,550,T wave,+0.21 to +0.50,0.2872,0.0118,0.2817 0.2791 0.3007
+E5,ECGs with MI,550,end of QRS and J point (window chosen after seeing the figure),+0.03 to +0.08,0.1068,0.0058,0.1054 0.1132 0.1019
+E4,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2340,0.0118,0.2223 0.2337 0.2459
+E4,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.3030,0.0065,0.3077 0.2956 0.3056
+E4,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1748,0.0098,0.1834 0.1641 0.1768
+E4,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2883,0.0175,0.2866 0.3066 0.2717
+E4,"ECGs with ST/T changes, no MI",382,end of QRS and J point (window chosen after seeing the figure),+0.03 to +0.08,0.0911,0.0066,0.0947 0.0952 0.0835
+E5,"ECGs with ST/T changes, no MI",382,P wave and PR,-0.30 to -0.07,0.2417,0.0039,0.2373 0.2431 0.2448
+E5,"ECGs with ST/T changes, no MI",382,QRS,-0.06 to +0.06,0.2992,0.0131,0.3009 0.3113 0.2853
+E5,"ECGs with ST/T changes, no MI",382,ST segment,+0.07 to +0.20,0.1802,0.0069,0.1881 0.1752 0.1773
+E5,"ECGs with ST/T changes, no MI",382,T wave,+0.21 to +0.50,0.2789,0.0119,0.2737 0.2704 0.2926
+E5,"ECGs with ST/T changes, no MI",382,end of QRS and J point (window chosen after seeing the figure),+0.03 to +0.08,0.1056,0.0042,0.1057 0.1097 0.1014

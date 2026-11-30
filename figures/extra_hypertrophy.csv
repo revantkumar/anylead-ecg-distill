@@ -1,0 +1,2 @@
+comparison,n_with,n_without,change_with,change_without,difference,ci95_low,ci95_high,n_hypertrophy_with_sttc,n_hypertrophy
+no-MI ECGs without ST/T changes: with hypertrophy minus without,85,1141,0.0095,0.0040,0.0055,-0.0094,0.0202,98,183

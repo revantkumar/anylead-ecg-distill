@@ -1,0 +1,19 @@
+seeds,status,hypothesis,comparison,metric,margin,difference,per_seed,ci95_low,ci95_high,ci_corrected_low,ci_corrected_high,holds_95,holds_corrected,resamples
+0 1 2,preregistered,H1,E3 on L1 minus E2_L1 on L1,macro,0.0000,0.0034,+0.0029 +0.0031 +0.0044,0.0012,0.0058,0.0006,0.0063,yes,yes,1000
+0 1 2,preregistered,H2,E5 on L1 minus E2_L1 on L1,macro,-0.0100,0.0018,+0.0014 -0.0006 +0.0047,-0.0009,0.0046,-0.0014,0.0052,yes,yes,1000
+0 1 2,preregistered,H2,E5 on L2 minus E2_L2 on L2,macro,-0.0100,0.0006,-0.0002 +0.0013 +0.0008,-0.0021,0.0032,-0.0026,0.0036,yes,yes,1000
+0 1 2,preregistered,H2,E5 on L3 minus E2_L3 on L3,macro,-0.0100,0.0025,+0.0030 +0.0033 +0.0012,-0.0000,0.0051,-0.0005,0.0055,yes,yes,1000
+0 1 2,preregistered,H2,E5 on L12 minus E1 on L12,macro,-0.0100,0.0006,+0.0009 +0.0013 -0.0004,-0.0010,0.0023,-0.0014,0.0027,yes,yes,1000
+0 1 2,preregistered,H3,E5 on L1 minus E4 on L1,MI,0.0000,0.0075,+0.0128 +0.0042 +0.0056,0.0009,0.0144,-0.0001,0.0159,yes,no,1000
+0 1 2 3 4,post hoc,H1,E3 on L1 minus E2_L1 on L1,macro,0.0000,0.0029,+0.0029 +0.0031 +0.0044 +0.0024 +0.0018,0.0008,0.0050,0.0004,0.0053,yes,yes,1000
+0 1 2 3 4,post hoc,H2,E5 on L1 minus E2_L1 on L1,macro,-0.0100,0.0017,+0.0014 -0.0006 +0.0047 +0.0020 +0.0011,-0.0009,0.0043,-0.0014,0.0050,yes,yes,1000
+0 1 2 3 4,post hoc,H2,E5 on L2 minus E2_L2 on L2,macro,-0.0100,0.0001,-0.0002 +0.0013 +0.0008 -0.0019 +0.0004,-0.0023,0.0024,-0.0028,0.0029,yes,yes,1000
+0 1 2 3 4,post hoc,H2,E5 on L3 minus E2_L3 on L3,macro,-0.0100,0.0020,+0.0030 +0.0033 +0.0012 +0.0002 +0.0025,-0.0001,0.0043,-0.0007,0.0046,yes,yes,1000
+0 1 2 3 4,post hoc,H2,E5 on L12 minus E1 on L12,macro,-0.0100,0.0004,+0.0009 +0.0013 -0.0004 +0.0001 +0.0002,-0.0012,0.0020,-0.0015,0.0025,yes,yes,1000
+0 1 2 3 4,post hoc,H3,E5 on L1 minus E4 on L1,MI,0.0000,0.0092,+0.0128 +0.0042 +0.0056 +0.0131 +0.0104,0.0034,0.0154,0.0019,0.0167,yes,yes,1000
+3 4,"post hoc, new seeds only",H1,E3 on L1 minus E2_L1 on L1,macro,0.0000,0.0021,+0.0024 +0.0018,-0.0004,0.0048,-0.0010,0.0051,no,no,1000
+3 4,"post hoc, new seeds only",H2,E5 on L1 minus E2_L1 on L1,macro,-0.0100,0.0015,+0.0020 +0.0011,-0.0014,0.0046,-0.0020,0.0053,yes,yes,1000
+3 4,"post hoc, new seeds only",H2,E5 on L2 minus E2_L2 on L2,macro,-0.0100,-0.0008,-0.0019 +0.0004,-0.0033,0.0019,-0.0037,0.0026,yes,yes,1000
+3 4,"post hoc, new seeds only",H2,E5 on L3 minus E2_L3 on L3,macro,-0.0100,0.0013,+0.0002 +0.0025,-0.0009,0.0038,-0.0015,0.0043,yes,yes,1000
+3 4,"post hoc, new seeds only",H2,E5 on L12 minus E1 on L12,macro,-0.0100,0.0001,+0.0001 +0.0002,-0.0018,0.0022,-0.0024,0.0027,yes,yes,1000
+3 4,"post hoc, new seeds only",H3,E5 on L1 minus E4 on L1,MI,0.0000,0.0117,+0.0131 +0.0104,0.0037,0.0194,0.0019,0.0214,yes,yes,1000
