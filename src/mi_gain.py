@@ -2,6 +2,7 @@
 
     python src/mi_gain.py                  # the split of the gain, from the saved predictions (seconds)
     python src/mi_gain.py --saliency       # also where on the heartbeat E4 and E5 look (a few minutes)
+    python src/mi_gain.py --seeds 3 4 --saliency --out figures/seeds34   # the same on other seeds, in another folder
 
 Run it after README step 5; it reads finished runs only. H3 compares the any-lead model with the
 teacher (E5) and without it (E4) on lead I by the MI output's AUC: the 550 fold-10 ECGs with MI against
@@ -18,10 +19,11 @@ The splits were chosen after H3 was known, so they are exploratory:
                 the 12-lead teacher flags it, its MI location, and whether it also has ST/T changes
                 (STTC), a conduction disturbance (CD) or hypertrophy (HYP)
     no-MI ECGs  whether the teacher flags it (a false alarm of the teacher), and each of its classes
-"The teacher flags it" uses the teacher seeds' MI logits averaged, above the 90th percentile of the same
-on fold 9's no-MI ECGs, so a 10% false-alarm rate set on fold 9.
+"The teacher flags it" uses the MI logits of the teacher seeds that match the seeds analysed, averaged,
+above the 90th percentile of the same on fold 9's no-MI ECGs, so a 10% false-alarm rate set on fold 9;
+these groups therefore differ a little between seed sets.
 
-Writes to figures/:
+Writes to figures/ (or the folder given by --out):
     mi_gain_split.csv    one row per group of each split: its ECGs and share of its side, E4's and E5's
                          AUC for the group, the change with its 95% interval, and the group's
                          contribution to the whole gain with its interval

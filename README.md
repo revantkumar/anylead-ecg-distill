@@ -375,9 +375,10 @@ chosen after the result was known, so it is exploratory; its docstring explains 
 groups with `figures/mi_gain_contrasts.csv`, which tests each pair directly. `mi_confirm.py` tests the
 two contrasts found there (ST/T changes, conduction disturbance) again on fold 9, as written down in
 the plan before it ran. Fold 9 was used to tune the models, so a confirmation there supports the
-findings without being fully independent. The two `mi_gain.py` runs with `--seeds` repeat the split,
-a check made afterwards, on training seeds the groups were not chosen on: seeds 3-4 alone
-(figures/seeds34) and all five seeds (figures/seeds01234).
+findings without being fully independent. The two `mi_gain.py` runs with `--seeds`, a check made
+afterwards, repeat the split on seeds 3-4 alone, which the groups were not chosen on
+(figures/seeds34), and on all five seeds (figures/seeds01234). "The teacher flags it" averages the
+teachers of the seeds analysed, so those groups differ a little between the three runs.
 
 ## Naming runs
 
