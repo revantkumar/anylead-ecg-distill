@@ -50,7 +50,7 @@ def ecg_figure(raw, norm, imi, out):
             ax.grid(axis="y", color=GRID, lw=0.6)
         axes[0, col].set_title(["Normal ECG", "Old inferior MI"][col] + f" (ecg_id {ecg_id})", color=INK)
     axes[0, 0].set_yticks([-1, 0, 1])                                   # one mV scale for every panel
-    fig.supylabel("mV (each lead centred on its median)")
+    fig.supylabel("mV (each lead centered on its median)")
     for ax in axes[-1]:
         ax.set_xlabel("seconds")
     fig.tight_layout()

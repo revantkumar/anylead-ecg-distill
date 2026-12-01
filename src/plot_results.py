@@ -133,9 +133,11 @@ def summary(full, dist):
 # ---------------------------------------------------------------- figures
 
 def main_figure(tests, table, out):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.3))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.0, 3.0))
     x = np.arange(len(SETS))
     off = {"sep": -0.15, "E3": -0.05, "E4": 0.05, "E5": 0.15}
+    SHORT = {"sep": "Separate models (E2, E1)", "E3": "Distilled lead I (E3)", "E4": "Any-lead, no teacher (E4)",
+             "E5": "Any-lead + teacher (E5)"}                # short labels, so the legend fits the panel
     for key in ("sep", "E4", "E5", "E3"):
         sub = table[table.key == key].set_index("set").reindex(SETS)
         keep = sub["mean"].notna().values
@@ -143,11 +145,11 @@ def main_figure(tests, table, out):
         err = np.vstack([m - sub.ci_low.values[keep], sub.ci_high.values[keep] - m])
         a.errorbar(xs, m, yerr=err, fmt="none", ecolor=COLOR[key], elinewidth=1.3, capsize=0, zorder=2)
         a.plot(xs, m, ls="-" if keep.sum() > 1 else "none", color=COLOR[key], lw=2, marker=MARKER[key], ms=7,
-               mec="white", mew=1, zorder=3, label=LABEL[key])
+               mec="white", mew=1, zorder=3, label=SHORT[key])
     a.set_xticks(x, NAMES)
     a.set_ylabel("macro-AUC, test fold")
-    a.set_title("a  Macro-AUC by lead set (mean of 3 seeds, 95% interval)", loc="left", fontsize=10, color=INK)
-    a.legend(fontsize=8, loc="lower right", frameon=False)
+    a.set_title("a  Test macro-AUC (mean of 3 seeds)", loc="left", fontsize=9, color=INK)
+    a.legend(fontsize=7.5, loc="lower right", frameon=False)
 
     pieces = [("E3", "L1", "E3", "E2_L1"), *[("E4", s, "E4", SEPARATE[s]) for s in SETS],
               *[("E5", s, "E5", SEPARATE[s]) for s in SETS]]
@@ -161,14 +163,14 @@ def main_figure(tests, table, out):
                    color=COLOR[key], ms=7, mec="white", mew=1, elinewidth=1.6, capsize=0, zorder=3)
     b.axhline(0, color=MUTED, lw=1, zorder=1)
     b.axhline(-0.01, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
-    b.text(-0.4, -0.0097, "H2 margin: lower end must stay above −0.01", fontsize=8, color=MUTED, va="bottom")
+    b.text(-0.4, -0.0097, "H2 margin: lower end must stay above −0.01", fontsize=7.5, color=MUTED, va="bottom")
     b.set_xlim(-0.45, 3.35)
     b.set_xticks(x, NAMES)
     b.set_ylabel("difference in macro-AUC")
-    b.set_title("b  Minus the separate model for that lead set (95% interval)", loc="left", fontsize=10, color=INK)
+    b.set_title("b  Minus the separate model", loc="left", fontsize=9, color=INK)
     b.legend(handles=[Line2D([], [], ls="none", marker=MARKER[k], ms=7, color=COLOR[k], mec="white", label=lab)
                       for k, lab in (("E3", "E3 (H1)"), ("E4", "E4, for reference"), ("E5", "E5 (H2)"))],
-             fontsize=8, loc="upper right", frameon=False)
+             fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.08), frameon=False)
     for ax in (a, b):
         style(ax)
     fig.tight_layout()
