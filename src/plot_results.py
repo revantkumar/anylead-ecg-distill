@@ -133,7 +133,7 @@ def summary(full, dist):
 # ---------------------------------------------------------------- figures
 
 def main_figure(tests, table, out):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(8.0, 3.0))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 2.55))    # about the printed size, so text stays readable
     x = np.arange(len(SETS))
     off = {"sep": -0.15, "E3": -0.05, "E4": 0.05, "E5": 0.15}
     SHORT = {"sep": "Separate models (E2, E1)", "E3": "Distilled lead I (E3)", "E4": "Any-lead, no teacher (E4)",
@@ -203,11 +203,10 @@ def ap_figure(ap, prevalence, out):
 
 
 def mi_figure(mi, counts, out):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.75), sharey=True)
     x = np.arange(len(SETS))
     off = {"sep": -0.1, "E4": 0.0, "E5": 0.1}
-    titles = {"IMI": f"Inferior MI ({counts['IMI']} ECGs): lead II added at I + II",
-              "ASMI": f"Anteroseptal MI ({counts['ASMI']} ECGs): V2 added at I + II + V2"}
+    titles = {"IMI": f"Inferior MI ({counts['IMI']} ECGs)", "ASMI": f"Anteroseptal MI ({counts['ASMI']} ECGs)"}
     for ax, loc in zip(axes, ("IMI", "ASMI")):
         for key in ("sep", "E4", "E5"):
             sub = mi[(mi.key == key) & (mi.location == loc)].set_index("set").reindex(SETS)
@@ -217,10 +216,10 @@ def mi_figure(mi, counts, out):
             ax.plot(x + off[key], m, "-", color=COLOR[key], lw=2, marker=MARKER[key], ms=7, mec="white", mew=1,
                     zorder=3, label=LABEL[key])
         ax.set_xticks(x, NAMES)
-        ax.set_title(titles[loc], loc="left", fontsize=10)
+        ax.set_title(titles[loc], loc="left", fontsize=9.5)
         style(ax)
     axes[0].set_ylabel(f"AUC of the MI output\n(against the {counts['none']:,} ECGs with no MI)")
-    axes[1].legend(fontsize=8, loc="lower right", frameon=False)
+    axes[1].legend(fontsize=7.5, loc="lower right", frameon=False)
     fig.tight_layout()
     fig.savefig(out, dpi=200)
     plt.close(fig)
@@ -230,7 +229,7 @@ def curves_figure(results_dir, out):
     teacher = json.load(open(os.path.join(results_dir, "E1_s0", "history.json")))
     student = json.load(open(os.path.join(results_dir, "E5_s0", "history.json")))
     blues = {"L1": "#9cc4f2", "L2": "#5c9ee8", "L3": "#257de0", "L12": "#14467f"}   # one hue, light to dark
-    fig, axes = plt.subplots(2, 2, figsize=(10, 5.6), sharex="col")
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.0), sharex="col")
     for col, (h, name) in enumerate(((teacher, "Teacher (E1, seed 0)"), (student, "Any-lead + teacher (E5, seed 0)"))):
         ep = [e["epoch"] + 1 for e in h]
         best = max(h, key=lambda e: e["score"])["epoch"] + 1
@@ -242,12 +241,12 @@ def curves_figure(results_dir, out):
                 v = [e["fold9_macro_auc"][s] for e in h]
                 top.plot(ep, v, color=blues[s], lw=2, label=NAMES[SETS.index(s)])
                 top.annotate(NAMES[SETS.index(s)], (ep[-1], v[-1]), xytext=(4, 0), textcoords="offset points",
-                             va="center", fontsize=8, color=INK)
+                             va="center", fontsize=7.5, color=INK)
         bottom.plot(ep, [e["loss"] for e in h], color=COLOR["sep"] if col == 0 else blues["L3"], lw=2)
         for ax in (top, bottom):
             ax.axvline(best, color=MUTED, lw=1, ls=(0, (2, 2)))
             style(ax)
-        top.set_title(f"{name}: best fold-9 epoch {best}", loc="left", fontsize=10)
+        top.set_title(f"{name}: best epoch {best}", loc="left", fontsize=9)
         bottom.set_xlabel("epoch")
         bottom.xaxis.set_major_locator(MaxNLocator(integer=True))
     axes[0, 0].set_ylabel("fold-9 macro-AUC")
