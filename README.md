@@ -331,11 +331,12 @@ python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee res
 
 ## Figures, tables and error analysis
 
-Run these after step 5, and `extra_tests.py` after step 6. Most use the finished runs, whose
-predictions and checkpoints are not in git, so a new reader must train them first; retraining, on
-`mps` or any other device, gives close but not bit-identical numbers. `plot_method.py`,
-`plot_classes.py` and `plot_dataset.py` need no runs. The first rewrites results/scores_fold9.csv for
-the final seed-0 runs, and the rest write to figures/, except that `bn_check.py` writes
+Run these after step 5, and the three marked "after step 6" once step 6 is done. Most use the
+finished runs, whose predictions and checkpoints are not in git, so a new reader must train them
+first; retraining, on `mps` or any other device, gives close but not bit-identical numbers.
+`plot_method.py`, `plot_classes.py` and `plot_dataset.py` need no runs. The first rewrites
+results/scores_fold9.csv for the final seed-0 runs, and the rest write to figures/ (the two
+`mi_gain.py` runs with `--seeds` to folders inside it), except that `bn_check.py` writes
 results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9 resamples in results/ on its first
 run.
 
@@ -346,6 +347,8 @@ python src/mi_cases.py                 # the 10 MI ECGs that E5 scores lowest on
 python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --mark "III:2.18:Q wave" \
   --mark "aVF:1.37:q wave"             # the report's strip, annotated (replaces the plain one)
 python src/mi_gain.py --saliency       # how the teacher's MI gain on lead I splits over the ECGs (a few minutes)
+python src/mi_gain.py --seeds 3 4 --saliency --out figures/seeds34   # the same on seeds 3-4 alone (after step 6)
+python src/mi_gain.py --seeds 0 1 2 3 4 --out figures/seeds01234     # the split on all five seeds (after step 6)
 python src/mi_confirm.py               # the preregistered fold-9 check of the two MI-gain findings
 python src/extra_tests.py              # corrected intervals, seeds 3-4 alone, settings, curve rule, hypertrophy (after step 6)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
@@ -372,7 +375,9 @@ chosen after the result was known, so it is exploratory; its docstring explains 
 groups with `figures/mi_gain_contrasts.csv`, which tests each pair directly. `mi_confirm.py` tests the
 two contrasts found there (ST/T changes, conduction disturbance) again on fold 9, as written down in
 the plan before it ran. Fold 9 was used to tune the models, so a confirmation there supports the
-findings without being fully independent.
+findings without being fully independent. The two `mi_gain.py` runs with `--seeds` repeat the split,
+a check made afterwards, on training seeds the groups were not chosen on: seeds 3-4 alone
+(figures/seeds34) and all five seeds (figures/seeds01234).
 
 ## Naming runs
 

@@ -1,0 +1,19 @@
+side,split,group_a,group_b,difference,ci_low,ci_high,ci_low_corrected,ci_high_corrected
+MI,label likelihood,100,50 or 80,0.0055,-0.0094,0.0199,-0.0193,0.0256
+MI,label likelihood,100,15 or 35,0.0074,-0.0105,0.0278,-0.0193,0.0394
+MI,label likelihood,50 or 80,15 or 35,0.0020,-0.0182,0.0235,-0.0293,0.0342
+MI,teacher on 12 leads,teacher flags it,teacher misses it,0.0156,-0.0057,0.0362,-0.0120,0.0501
+MI,MI location,"inferior, not anterior","anterior, not inferior",-0.0020,-0.0188,0.0143,-0.0304,0.0224
+MI,MI location,"inferior, not anterior",inferior and anterior,-0.0079,-0.0256,0.0091,-0.0333,0.0187
+MI,MI location,"inferior, not anterior",lateral or posterior only,0.0484,-0.0331,0.1238,-0.0863,0.1600
+MI,MI location,"anterior, not inferior",inferior and anterior,-0.0059,-0.0227,0.0101,-0.0304,0.0213
+MI,MI location,"anterior, not inferior",lateral or posterior only,0.0505,-0.0366,0.1242,-0.0778,0.1637
+MI,MI location,inferior and anterior,lateral or posterior only,0.0563,-0.0237,0.1304,-0.0741,0.1755
+MI,ST/T changes,with STTC,without STTC,-0.0028,-0.0151,0.0105,-0.0253,0.0180
+MI,conduction disturbance,with CD,without CD,0.0077,-0.0058,0.0215,-0.0102,0.0304
+MI,hypertrophy,with HYP,without HYP,0.0010,-0.0136,0.0173,-0.0176,0.0232
+no MI,teacher on 12 leads,teacher flags it,teacher clears it,-0.0082,-0.0237,0.0074,-0.0330,0.0143
+no MI,normal,with NORM,without NORM,-0.0018,-0.0112,0.0076,-0.0173,0.0115
+no MI,ST/T changes,with STTC,without STTC,-0.0040,-0.0155,0.0083,-0.0230,0.0145
+no MI,conduction disturbance,with CD,without CD,-0.0046,-0.0158,0.0072,-0.0230,0.0108
+no MI,hypertrophy,with HYP,without HYP,0.0064,-0.0072,0.0219,-0.0135,0.0286
