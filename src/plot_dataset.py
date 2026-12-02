@@ -37,23 +37,23 @@ def ecg_figure(raw, norm, imi, out):
             raise SystemExit(f"ecg_id {ecg_id} is in fold {row.strat_fold}; the dataset figure uses training folds only")
         print(f"ecg_id {ecg_id}: fold {row.strat_fold}, age {row.age:.0f}, codes {row.scp_codes}, report: {row.report.strip()}")
 
-    fig, axes = plt.subplots(12, 2, figsize=(6.8, 8.4), sharex=True, sharey=True)   # about the printed size
+    fig, axes = plt.subplots(12, 2, figsize=(6.8, 8.4), sharex=True, sharey=True)   # prints at about 0.7 times this size
     for col, ecg_id in enumerate([norm, imi]):
         signal, info = wfdb.rdsamp(os.path.join(raw, db.loc[ecg_id, "filename_lr"]))
         t = np.arange(signal.shape[0]) / info["fs"]
         for row, name in enumerate(info["sig_name"]):                  # the files' own lead order
             ax = axes[row, col]
             ax.plot(t, signal[:, row] - np.median(signal[:, row]), lw=0.8, color=BLUE if name == "I" else "0.35")
-            ax.set_ylabel({"AVR": "aVR", "AVL": "aVL", "AVF": "aVF"}.get(name, name), rotation=0, labelpad=12,
-                          color=INK)
+            ax.set_ylabel({"AVR": "aVR", "AVL": "aVL", "AVF": "aVF"}.get(name, name), rotation=0, labelpad=14,
+                          fontsize=11, color=INK)
             ax.spines[["top", "right"]].set_visible(False)
             ax.grid(axis="y", color=GRID, lw=0.6)
-            ax.tick_params(labelsize=8)
+            ax.tick_params(labelsize=10)
         axes[0, col].set_title(["Normal ECG", "Old inferior MI"][col] + f" (ecg_id {ecg_id})", color=INK)
     axes[0, 0].set_yticks([-1, 0, 1])                                   # one mV scale for every panel
-    fig.supylabel("mV (each lead centered on its median)", fontsize=9)
+    fig.supylabel("mV (each lead centered on its median)", fontsize=11)
     for ax in axes[-1]:
-        ax.set_xlabel("seconds")
+        ax.set_xlabel("seconds", fontsize=11)
     fig.tight_layout()
     fig.savefig(out, dpi=200)
     plt.close(fig)
