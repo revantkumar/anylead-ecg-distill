@@ -1,6 +1,6 @@
 # From Smartwatch to Hospital ECG: Distilling a 12-Lead Teacher into One Classifier for Four Lead Sets
 
-Stanford CS230 (Fall 2026) project by Revant Kumar and Praphull Kumar.
+Stanford CS230 (Autumn 2026) project by Revant Kumar and Praphull Kumar.
 
 One ECG classifier for four lead sets (lead I; I + II; I + II + V2; all 12), trained on PTB-XL v1.0.3
 with a random lead set per record and a frozen 12-lead teacher. The final report describes the

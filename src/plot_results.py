@@ -46,6 +46,8 @@ COLOR = {"sep": "#4d4d4d", "E5": "#257de0", "E4": "#f47230", "E3": "#00b894"}
 MARKER = {"sep": "s", "E5": "o", "E4": "^", "E3": "D"}
 LABEL = {"sep": "Separate models (E2; teacher E1 at 12 leads)", "E3": "Distilled lead-I student (E3)",
          "E4": "Any-lead, no teacher (E4)", "E5": "Any-lead + teacher (E5)"}
+SHORT = {"sep": "Separate models (E2, E1)", "E3": "Distilled lead I (E3)", "E4": "Any-lead, no teacher (E4)",
+         "E5": "Any-lead + teacher (E5)"}                    # short labels for the figure legends, so they fit a panel
 TABLE_ROWS = [("Separate models (E2; E1 at 12 leads)", "sep", "0 1 2"), ("Distilled lead-I student (E3)", "E3", "0 1 2"),
               ("Any-lead, no teacher (E4)", "E4", "0 1 2"), ("Any-lead + teacher (E5)", "E5", "0 1 2"),
               ("E5 without masks (E6, seed 0)", "E6", "0")]
@@ -136,8 +138,6 @@ def main_figure(tests, table, out):
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 2.55))    # about the printed size, so text stays readable
     x = np.arange(len(SETS))
     off = {"sep": -0.15, "E3": -0.05, "E4": 0.05, "E5": 0.15}
-    SHORT = {"sep": "Separate models (E2, E1)", "E3": "Distilled lead I (E3)", "E4": "Any-lead, no teacher (E4)",
-             "E5": "Any-lead + teacher (E5)"}                # short labels, so the legend fits the panel
     for key in ("sep", "E4", "E5", "E3"):
         sub = table[table.key == key].set_index("set").reindex(SETS)
         keep = sub["mean"].notna().values
@@ -214,7 +214,7 @@ def mi_figure(mi, counts, out):
             ax.errorbar(x + off[key], m, yerr=[m - sub.ci_low.values, sub.ci_high.values - m], fmt="none",
                         ecolor=COLOR[key], elinewidth=1.3, capsize=0, zorder=2)
             ax.plot(x + off[key], m, "-", color=COLOR[key], lw=2, marker=MARKER[key], ms=7, mec="white", mew=1,
-                    zorder=3, label=LABEL[key])
+                    zorder=3, label=SHORT[key])
         ax.set_xticks(x, NAMES)
         ax.set_title(titles[loc], loc="left", fontsize=9.5)
         style(ax)

@@ -247,10 +247,11 @@ def main():
         ax.set_ylim(-lim, lim)
         ax.plot(t[span], traces[name][span], color=BLUE if name == "I" else INK, lw=1, zorder=2)
         ecg_paper(ax, seconds=end)
+        ax.tick_params(labelsize=11)     # the strip prints at about 0.6 times its drawn size
         ax.set_xlim(start, end)
         ax.set_aspect(0.4, adjustable="box")
-        ax.text(start + 0.05, lim * 0.92, lead_label(name), va="top", fontsize=10, fontweight="bold", color=INK)
-        ax.set_ylabel("mV", fontsize=8, color=MUTED)
+        ax.text(start + 0.05, lim * 0.92, lead_label(name), va="top", fontsize=14, fontweight="bold", color=INK)
+        ax.set_ylabel("mV", fontsize=12, color=MUTED)
     for m in a.mark:
         try:
             name, sec, text = m.split(":", 2)
@@ -262,15 +263,15 @@ def main():
             raise SystemExit(f"--mark {m}: lead {name} is not on this strip ({', '.join(map(lead_label, shown))})")
         ax = axes[shown.index(key)]
         y = traces[key][min(int(round(sec * 100)), 999)]
-        ax.annotate(text, (sec, y), xytext=(sec + 0.15, lim * 0.75), fontsize=9, color=INK, zorder=4,
+        ax.annotate(text, (sec, y), xytext=(sec + 0.15, lim * 0.75), fontsize=13, color=INK, zorder=4,
                     arrowprops={"arrowstyle": "->", "color": INK, "lw": 1})
     probs = ", ".join(f"{NAMES[s]} {sigmoid(e5[s][i]):.2f}" for s in SETS)
     codes_text = ", ".join(f"{c} {v:.0f}" for c, v in codes[i].items() if c in mi_codes)
     axes[0].set_title(f"ecg_id {a.strip}: {', '.join(LOCATION[s] for s in subclasses[i]) or 'MI'} MI "
-                      f"(code and likelihood: {codes_text})\nE5's MI probability: {probs}", loc="left", fontsize=10,
+                      f"(code and likelihood: {codes_text})\nE5's MI probability: {probs}", loc="left", fontsize=14,
                       color=INK)
-    axes[-1].set_xlabel("seconds\nsmall box 0.04 s and 0.1 mV, large box 0.2 s and 0.5 mV; baseline wander "
-                        "removed for display", fontsize=9)
+    axes[-1].set_xlabel("seconds\nsmall box 0.04 s and 0.1 mV, large box 0.2 s and 0.5 mV\n"
+                        "baseline wander removed for display", fontsize=13)
     fig.tight_layout()
     strip_path = os.path.join(a.out, f"mi_strip_{a.strip}.png")
     fig.savefig(strip_path, dpi=200)
