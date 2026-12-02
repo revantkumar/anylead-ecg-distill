@@ -28,7 +28,7 @@ src/
   plot_results.py   the report's main figure, result and test tables, AP on lead I, MI by location, curves
   mi_cases.py       error analysis: the missed MI cases on lead I, their strips, the MI gain by location
   mi_gain.py        how the teacher's MI gain on lead I splits over the ECGs, and where on the beat E4 and E5 look
-  mi_confirm.py     the preregistered fold-9 check of the two MI-gain findings
+  mi_confirm.py     the preplanned fold-9 check of the two MI-gain findings
   extra_tests.py    corrected intervals, seeds 3-4 alone, tuning settings, curve rule, hypertrophy contrast
   plot_dataset.py   a normal ECG next to an inferior MI, and the fold split
   plot_method.py    the method diagram: one training step of the any-lead model with the teacher
@@ -334,7 +334,7 @@ python src/evaluate.py --bootstrap E5 E4 --set L1 --metric MI $B' 2>&1 | tee res
 Run these after step 5, and the three marked "after step 6" once step 6 is done. Most use the
 finished runs, whose predictions and checkpoints are not in git, so a new reader must train them
 first; retraining, on `mps` or any other device, gives close but not bit-identical numbers.
-`plot_method.py`, `plot_classes.py` and `plot_dataset.py` need no runs. The first rewrites
+`plot_method.py`, `plot_classes.py` and `plot_dataset.py` need no runs. The first command, `evaluate.py`, rewrites
 results/scores_fold9.csv for the final seed-0 runs, and the rest write to figures/ (the two
 `mi_gain.py` runs with `--seeds` to folders inside it), except that `bn_check.py` writes
 results/bn_check_fold9.csv and `mi_confirm.py` saves its fold-9 resamples in results/ on its first
@@ -349,7 +349,7 @@ python src/mi_cases.py --strip 2627 --window 1:4.5 --mark "III:1.37:Q wave" --ma
 python src/mi_gain.py --saliency       # how the teacher's MI gain on lead I splits over the ECGs (a few minutes)
 python src/mi_gain.py --seeds 3 4 --saliency --out figures/seeds34   # the same on seeds 3-4 alone (after step 6)
 python src/mi_gain.py --seeds 0 1 2 3 4 --out figures/seeds01234     # the split on all five seeds (after step 6)
-python src/mi_confirm.py               # the preregistered fold-9 check of the two MI-gain findings
+python src/mi_confirm.py               # the preplanned fold-9 check of the two MI-gain findings
 python src/extra_tests.py              # corrected intervals, seeds 3-4 alone, settings, curve rule, hypertrophy (after step 6)
 python src/plot_dataset.py             # a normal ECG next to an inferior MI, and the fold split
 python src/plot_method.py              # the method diagram (figures/method.pdf and .png)
@@ -357,6 +357,25 @@ python src/plot_gap.py                 # the lead-reduction gap figure, from the
 python src/plot_classes.py             # class counts and classes per ECG
 python src/bn_check.py E4_s0 E5_s0     # the batch-norm check on fold 9, a diagnostic (about 2 minutes)
 ```
+
+Where the report's figures and tables come from:
+
+- Figure 1 is figures/method.pdf (`plot_method.py`).
+- Figures 2, 4 and 6 and Tables 2, 5 and 6 come from `plot_results.py` (results_main.png,
+  mi_location.png, training_curves.png, results_table.csv and per_class.csv).
+- Table 3 joins figures/tests.csv (`plot_results.py`) with the corrected and five-seed intervals in
+  figures/extra_tests.csv (`extra_tests.py`).
+- Table 4 is the best fold-9 score in each run's results/<run>/history.json, which
+  `evaluate.py --curve <run>` prints by epoch.
+- Table 7 comes from figures/mi_gain_contrasts.csv, the same file in figures/seeds34 and
+  figures/seeds01234 (`mi_gain.py`), and figures/mi_confirm_fold9.csv (`mi_confirm.py`).
+- Figure 3 is figures/ecg_normal_vs_imi.png (`plot_dataset.py`) and Figure 5 is
+  figures/mi_strip_2627.png (the annotated `mi_cases.py` command).
+- The MI flag rates and false-alarm thresholds are in figures/mi_by_location.csv and
+  figures/mi_thresholds.csv (`mi_cases.py`).
+- The appendix's post hoc checks are in figures/extra_settings.csv and figures/extra_tests.csv, the
+  training checks use history.json and figures/extra_curves.csv, and the batch-norm check is
+  results/bn_check_fold9.csv (`bn_check.py`).
 
 `mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip, as
 the second `mi_cases.py` command does for the report, name the case (`--strip`), choose a few seconds

@@ -323,8 +323,9 @@ By MI location (fold 10; AUC of the MI output against the ECGs with no MI; flagg
   inferior and anterior      n= 96  lead-I AUC E4 0.841  E5 0.858  difference +0.0176 [+0.0049, +0.0328]  flagged by E5: lead I 60%, I + II 82%, I + II + V2 94%, all 12 96%
   lateral or posterior only  n= 13  lead-I AUC E4 0.720  E5 0.699  difference -0.0212 [-0.0556, +0.0142]  flagged by E5: lead I 15%, I + II 28%, I + II + V2 26%, all 12 15%
   every MI                   n=550  lead-I AUC E4 0.779  E5 0.786  difference +0.0075 [+0.0009, +0.0144]  flagged by E5: lead I 43%, I + II 66%, I + II + V2 79%, all 12 80%
+E5 seed 0's 10% false-alarm thresholds (MI probability, set on fold 9): lead I 0.45, I + II 0.45, I + II + V2 0.37, all 12 0.38
 
-saved figures/mi_cases.csv, mi_cases.png, mi_by_location.csv and figures/mi_strip_2627.png
+saved figures/mi_cases.csv, mi_cases.png, mi_by_location.csv, mi_thresholds.csv and figures/mi_strip_2627.png
 ecg_id 4553: fold 2, age 55, codes {'NORM': 100.0, 'SR': 0.0}, report: sinus rhythm. normal ecg.
 ecg_id 14094: fold 3, age 55, codes {'IMI': 100.0, 'QWAVE': 0.0, 'SR': 0.0}, report: sinus rhythm. q waves in ii, iii, avf suggesting old inferior    infarct.
 saved figures/ecg_normal_vs_imi.png and figures/folds.png
