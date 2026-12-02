@@ -31,7 +31,7 @@ def box(ax, x, y, w, h, lines, main=False, dashed=False):
     if main:                                            # a light fill behind the main box only
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=8",
                                     facecolor=ACCENT, alpha=0.12, edgecolor="none", zorder=1))
-    top = y + h / 2 - 8 * (len(lines) - 1)              # centre the block of lines in the box
+    top = y + h / 2 - 8 * (len(lines) - 1)              # center the block of lines in the box
     for i, text in enumerate(lines):
         ax.text(x + w / 2, top + 16 * i, text, ha="center", va="center", color=INK,
                 fontsize=NAME if i == 0 else LINE, fontweight="bold" if i == 0 else "normal", zorder=3)

@@ -19,7 +19,7 @@ The splits were chosen after H3 was known, so they are exploratory:
                 the 12-lead teacher flags it, its MI location, and whether it also has ST/T changes
                 (STTC), a conduction disturbance (CD) or hypertrophy (HYP)
     no-MI ECGs  whether the teacher flags it (a false alarm of the teacher), and each of its classes
-"The teacher flags it" uses the MI logits of the teacher seeds that match the seeds analysed, averaged,
+"The teacher flags it" uses the MI logits of the teacher seeds that match the seeds analyzed, averaged,
 above the 90th percentile of the same on fold 9's no-MI ECGs, so a 10% false-alarm rate set on fold 9;
 these groups therefore differ a little between seed sets.
 

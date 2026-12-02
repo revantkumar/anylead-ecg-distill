@@ -20,7 +20,7 @@ E5 seed 0 scores lowest on lead I, as the plan says, and writes to figures/:
                            ECGs that E5 flags on each lead set at a 10% false-alarm rate set on fold 9
     mi_thresholds.csv      those thresholds for each seed and lead set, as an MI logit and as a probability
 
-The likely reason for each miss (location, weak label, or hard even with 12 leads) is a judgement made
+The likely reason for each miss (location, weak label, or hard even with 12 leads) is a judgment made
 by looking at the strips; the table holds the evidence. PTB-XL groups the MI codes into four locations
 (inferior, anterior, lateral, posterior). Inferior MI shows mainly in II, III and aVF, which lead I does
 not see. The noise notes are ptbxl_database.csv's baseline_drift, static_noise, burst_noise and

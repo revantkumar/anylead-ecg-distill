@@ -41,7 +41,7 @@ NAMES = ["Lead I", "I + II", "I + II + V2", "All 12"]
 SEPARATE = {"L1": "E2_L1", "L2": "E2_L2", "L3": "E2_L3", "L12": "E1"}
 INK, MUTED, GRID = "#191919", "#666666", "#e6e5e1"
 # The separate models are the neutral reference; the three methods take the first three
-# categorical slots of the default palette, which pass the colour-blind checks as a set.
+# categorical slots of the default palette, which pass the color-blind checks as a set.
 COLOR = {"sep": "#4d4d4d", "E5": "#257de0", "E4": "#f47230", "E3": "#00b894"}
 MARKER = {"sep": "s", "E5": "o", "E4": "^", "E3": "D"}
 LABEL = {"sep": "Separate models (E2; teacher E1 at 12 leads)", "E3": "Distilled lead-I student (E3)",
@@ -184,7 +184,7 @@ def ap_figure(ap, prevalence, out):
     w, x = 0.26, np.arange(len(CLASSES))
     for j, (key, lab) in enumerate(keys):
         sub = ap[ap.key == key].set_index("class").reindex(CLASSES)
-        xs = x + (j - 1) * (w + 0.01)                   # a small gap between neighbouring bars
+        xs = x + (j - 1) * (w + 0.01)                   # a small gap between neighboring bars
         ax.bar(xs, sub["mean"], width=w, color=COLOR[key], label=lab, zorder=2)
         ax.errorbar(xs, sub["mean"], yerr=[sub["mean"] - sub.ci_low, sub.ci_high - sub["mean"]], fmt="none",
                     ecolor=INK, elinewidth=1, capsize=0, zorder=3)
