@@ -5,7 +5,7 @@
 
 Saves figures/gap_fold<f>_s<seed>.png and a .csv with the numbers behind it.
 Left: macro-AUC by lead set, next to the public replication (a separate small CNN per lead set,
-grey dots) and the PTB-XL benchmark's resnet1d_wang with 12 leads (open circle; PTB-XL v1.0.1).
+gray dots) and the PTB-XL benchmark's resnet1d_wang with 12 leads (open circle; PTB-XL v1.0.1).
 Right: AUC per class, with MI highlighted. Fold 10 is the test set: draw it from finished runs only.
 """
 import argparse
@@ -55,7 +55,7 @@ def main():
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2))
     x = range(len(SETS))
     left.plot(x, df.macro_auc, "-o", color=DARK, lw=2, ms=7, label="ours: E2 specialists, E1 teacher (L12)", zorder=3)
-    for i, v in enumerate(df.macro_auc):   # lead I's label goes to the left, clear of the line and the grey dot
+    for i, v in enumerate(df.macro_auc):   # lead I's label goes to the left, clear of the line and the gray dot
         left.annotate(f"{v:.3f}", (i, v), textcoords="offset points", xytext=(-9, 0) if i == 0 else (0, 9),
                       ha="right" if i == 0 else "center", va="center" if i == 0 else "bottom", fontsize=9)
     left.set_xlim(-0.45, 3.3)
@@ -68,7 +68,7 @@ def main():
     left.legend(fontsize=8, loc="lower right", frameon=False)
 
     # Each class has its own marker shape, named in the legend. Labels at the line ends cannot work
-    # here: classes often finish within 0.001 of each other (MI and STTC do at 12 leads). The grey
+    # here: classes often finish within 0.001 of each other (MI and STTC do at 12 leads). The gray
     # markers are drawn over the MI line so a class that coincides with MI stays visible.
     handles = []
     for c in CLASSES:
