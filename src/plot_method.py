@@ -66,7 +66,7 @@ def main():
     box(ax, 358, 74, 150, 72, ["Teacher outputs", r"softened by $T$", r"$\sigma(z^t\,/\,T)$"])
     box(ax, 358, 206, 150, 88, ["Student", "1D ResNet on signal", "+ mask channels", r"outputs $z^s$"], main=True)
     box(ax, 556, 74, 180, 44, [r"True labels $y$"])
-    box(ax, 556, 160, 180, 72, ["Distillation loss", r"$(1-\alpha)$ × label loss", r"+ $\alpha T^2$ × teacher loss"])
+    box(ax, 556, 160, 180, 72, ["Distillation loss", r"$(1-\alpha)$ × label loss", r"+ $\alpha T^2$ × teacher term"])
 
     connector(ax, [(152, 162), (166, 162), (166, 110), (180, 110)])
     connector(ax, [(152, 198), (166, 198), (166, 250), (180, 250)])

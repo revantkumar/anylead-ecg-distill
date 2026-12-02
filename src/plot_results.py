@@ -219,7 +219,7 @@ def mi_figure(mi, counts, out):
         ax.set_title(titles[loc], loc="left", fontsize=9.5)
         style(ax)
     axes[0].set_ylabel(f"AUC of the MI output\n(against the {counts['none']:,} ECGs with no MI)")
-    axes[1].legend(fontsize=7.5, loc="lower right", frameon=False)
+    axes[1].legend(fontsize=8.5, loc="lower right", frameon=False)
     fig.tight_layout()
     fig.savefig(out, dpi=200)
     plt.close(fig)
@@ -241,7 +241,8 @@ def curves_figure(results_dir, out):
                 v = [e["fold9_macro_auc"][s] for e in h]
                 top.plot(ep, v, color=blues[s], lw=2, label=NAMES[SETS.index(s)])
                 top.annotate(NAMES[SETS.index(s)], (ep[-1], v[-1]), xytext=(4, 0), textcoords="offset points",
-                             va="center", fontsize=7.5, color=INK)
+                             va="center", fontsize=8.5, color=INK,
+                             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})   # hides the gridline
         bottom.plot(ep, [e["loss"] for e in h], color=COLOR["sep"] if col == 0 else blues["L3"], lw=2)
         for ax in (top, bottom):
             ax.axvline(best, color=MUTED, lw=1, ls=(0, (2, 2)))
