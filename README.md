@@ -130,7 +130,7 @@ python src/cache_teacher.py         # saves data/teacher_logits_s0.npy from E1_s
 
 It also prints how confident the teacher is on its training folds 1 to 8 compared with fold 9.
 
-**2. Two-epoch test of a distilled 1-lead run** (under a minute), then delete it
+**2. Two-epoch test of a distilled lead I run** (under a minute), then delete it
 
 ```bash
 python src/train.py --run test_distill --kind specialist --lead_set L1 --alpha 0.7 --T 2 --teacher_logits data/teacher_logits_s0.npy --epochs 2
@@ -196,7 +196,7 @@ for S in L1 L2 L3; do
 done'
 ```
 
-**2. Distilled 1-lead student, E3** (about 45 minutes), at the L1 specialist's setting.
+**2. Distilled lead I student, E3** (about 45 minutes), at the L1 specialist's setting.
 
 ```bash
 caffeinate -i sh -c '
@@ -363,16 +363,21 @@ Where the report's figures and tables come from:
 - Figure 1 is figures/method.pdf (`plot_method.py`).
 - Figures 2, 4 and 6 and Tables 2, 5 and 6 come from `plot_results.py` (results_main.png,
   mi_location.png, training_curves.png, results_table.csv and per_class.csv).
+- Table 1's chosen settings, and the fold-9 score of every setting in each grid, are in each
+  seed-0 run's results/<run>/picked.json (`evaluate.py --pick`), and `evaluate.py --flags <run>`
+  prints a run's setting.
 - Table 3 joins figures/tests.csv (`plot_results.py`) with the corrected and five-seed intervals in
-  figures/extra_tests.csv (`extra_tests.py`).
+  figures/extra_tests.csv (`extra_tests.py`). The L3 lower end, printed there as -0.0000, is
+  -0.000006 and is given as -0.00001.
 - Table 4 is the best fold-9 score in each run's results/<run>/history.json, which
   `evaluate.py --curve <run>` prints by epoch.
 - Table 7 comes from figures/mi_gain_contrasts.csv, the same file in figures/seeds34 and
   figures/seeds01234 (`mi_gain.py`), and figures/mi_confirm_fold9.csv (`mi_confirm.py`).
 - Figure 3 is figures/ecg_normal_vs_imi.png (`plot_dataset.py`) and Figure 5 is
   figures/mi_strip_2627.png (the annotated `mi_cases.py` command).
-- The MI flag rates and false-alarm thresholds are in figures/mi_by_location.csv and
-  figures/mi_thresholds.csv (`mi_cases.py`).
+- The MI flag rates, false-alarm thresholds and the ten lowest-scored MIs are in
+  figures/mi_by_location.csv, figures/mi_thresholds.csv and figures/mi_cases.csv (`mi_cases.py`),
+  with the reason for each miss, written by hand, in figures/mi_case_tags.csv.
 - The appendix's post hoc checks are in figures/extra_settings.csv and figures/extra_tests.csv, the
   training checks use history.json and figures/extra_curves.csv, and the batch-norm check is
   results/bn_check_fold9.csv (`bn_check.py`).
@@ -381,7 +386,9 @@ Where the report's figures and tables come from:
 the second `mi_cases.py` command does for the report, name the case (`--strip`), choose a few seconds
 (`--window`) and mark what you see, as lead, time in seconds and text (`--mark`).
 
-The files results/log_step*.txt hold the printed output of steps 1 to 6 of the tuning and final runs.
+The files results/log_step*.txt hold the printed output of steps 1 to 6 of the tuning and final runs,
+except the `--curve` check of step 3, which `python src/evaluate.py --curve E4_lr0.01_wd0.01_s0`
+reprints from the committed history.json.
 The end of log_step5_extra.txt holds part of the figures block's output: `plot_results.py` and
 `mi_cases.py`, rerun with the committed code, then `plot_dataset.py` and `bn_check.py`.
 

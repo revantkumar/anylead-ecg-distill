@@ -79,11 +79,11 @@ def resnet1d_wang(input_channels):
 
 
 if __name__ == "__main__":
-    expected = {12: 473_349, 24: 484_101}   # parameter counts of the benchmark model
+    expected = {12: 473_349, 24: 484_101}   # the benchmark model's count, and ours with 12 mask channels added
     for channels in (12, 24):
         model = resnet1d_wang(channels).eval()
         out = model(torch.randn(4, channels, 1000))
         n = sum(p.numel() for p in model.parameters())
         ok = tuple(out.shape) == (4, 5) and n == expected[channels]
         print(f"{'OK      ' if ok else 'MISMATCH'} {channels} channels: output {tuple(out.shape)}, "
-              f"{n:,} parameters (benchmark: {expected[channels]:,})")
+              f"{n:,} parameters (expected: {expected[channels]:,})")

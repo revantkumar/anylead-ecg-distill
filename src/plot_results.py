@@ -137,7 +137,7 @@ def summary(full, dist):
 def main_figure(tests, table, out):
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.8, 2.55))    # about the printed size, so text stays readable
     x = np.arange(len(SETS))
-    off = {"sep": -0.15, "E3": -0.05, "E4": 0.05, "E5": 0.15}
+    off = {"sep": -0.21, "E3": -0.07, "E4": 0.07, "E5": 0.21}   # wide enough that no marker hides another
     for key in ("sep", "E4", "E5", "E3"):
         sub = table[table.key == key].set_index("set").reindex(SETS)
         keep = sub["mean"].notna().values
