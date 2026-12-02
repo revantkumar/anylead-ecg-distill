@@ -18,6 +18,7 @@ E5 seed 0 scores lowest on lead I, as the plan says, and writes to figures/:
                            together cover every MI ECG once): the MI output's AUC on lead I for E4 and E5 and their
                            difference (how the teacher's MI gain splits by location), and the share of MI
                            ECGs that E5 flags on each lead set at a 10% false-alarm rate set on fold 9
+    mi_thresholds.csv      those thresholds for each seed and lead set, as an MI logit and as a probability
 
 The likely reason for each miss (location, weak label, or hard even with 12 leads) is a judgement made
 by looking at the strips; the table holds the evidence. PTB-XL groups the MI codes into four locations
@@ -170,6 +171,9 @@ def main():
     # Thresholds at a 10% false-alarm rate: the 90th percentile of fold 9's no-MI scores, per seed and lead set
     no_mi_9 = meta_9.MI.values == 0
     thr = {(s, k): np.quantile(logits(f"E5_s{k}", s, fold=9)[no_mi_9, MI], 0.9) for s in SETS for k in SEEDS}
+    pd.DataFrame([{"seed": k, "lead_set": NAMES[s], "logit": thr[s, k], "probability": sigmoid(thr[s, k])}
+                  for k in SEEDS for s in SETS]).to_csv(os.path.join(a.out, "mi_thresholds.csv"), index=False,
+                                                       float_format="%.4f")
     z5 = {(s, k): logits(f"E5_s{k}", s)[:, MI] for s in SETS for k in SEEDS}
     loc_rows = []
     for name, pos in groups.items():
@@ -293,7 +297,10 @@ def main():
         print(f"  {r.location:26s} n={r.n_ecgs:3d}  lead-I AUC E4 {r.E4_auc_L1:.3f}  E5 {r.E5_auc_L1:.3f}  "
               f"difference {r.E5_minus_E4:+.4f} [{r.ci_low:+.4f}, {r.ci_high:+.4f}]  flagged by E5: " +
               ", ".join(f"{NAMES[s]} {getattr(r, f'E5_flagged_{s}'):.0%}" for s in SETS))
-    print(f"\nsaved {a.out}/mi_cases.csv, mi_cases.png, mi_by_location.csv and {strip_path}")
+    if a.seed in SEEDS:
+        print(f"E5 seed {a.seed}'s 10% false-alarm thresholds (MI probability, set on fold 9): " +
+              ", ".join(f"{NAMES[s]} {sigmoid(thr[s, a.seed]):.2f}" for s in SETS))
+    print(f"\nsaved {a.out}/mi_cases.csv, mi_cases.png, mi_by_location.csv, mi_thresholds.csv and {strip_path}")
 
 
 if __name__ == "__main__":
