@@ -380,8 +380,8 @@ Where the report's figures and tables come from:
   figures/mi_by_location.csv, figures/mi_thresholds.csv and figures/mi_cases.csv (`mi_cases.py`),
   with the reason for each miss, written by hand, in figures/mi_case_tags.csv.
 - The appendix's post hoc checks are in figures/extra_settings.csv and figures/extra_tests.csv, and
-  its mask-ablation intervals in figures/tests.csv. The training checks use history.json and figures/extra_curves.csv, and the batch-norm check is
-  results/bn_check_fold9.csv (`bn_check.py`).
+  its mask-ablation intervals in figures/tests.csv. The training checks use history.json and
+  figures/extra_curves.csv, and the batch-norm check is results/bn_check_fold9.csv (`bn_check.py`).
 
 `mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip, as
 the second `mi_cases.py` command does for the report, name the case (`--strip`), choose a few seconds
