@@ -284,7 +284,8 @@ for S in L1 L2 L3 L12; do python src/evaluate.py --bootstrap E6 --set $S --seeds
 
 Reference and exploratory tests (a few minutes): E4 against the separate models, reported the same
 way as E5 for reference, and the teacher's effect on the any-lead model (E5 minus E4) on every lead
-set and class, which is exploratory. MI on lead I is H3 and is already in the table.
+set and class, which is exploratory. MI on lead I is H3, which the tests above already ran, so the
+loop skips it.
 
 ```bash
 for S in L1 L2 L3; do python src/evaluate.py --bootstrap E4 E2_$S --set $S --margin -0.01 --fold 10; done
@@ -378,8 +379,8 @@ Where the report's figures and tables come from:
 - The MI flag rates, false-alarm thresholds and the ten lowest-scored MIs are in
   figures/mi_by_location.csv, figures/mi_thresholds.csv and figures/mi_cases.csv (`mi_cases.py`),
   with the reason for each miss, written by hand, in figures/mi_case_tags.csv.
-- The appendix's post hoc checks are in figures/extra_settings.csv and figures/extra_tests.csv, the
-  training checks use history.json and figures/extra_curves.csv, and the batch-norm check is
+- The appendix's post hoc checks are in figures/extra_settings.csv and figures/extra_tests.csv, and
+  its mask-ablation intervals in figures/tests.csv. The training checks use history.json and figures/extra_curves.csv, and the batch-norm check is
   results/bn_check_fold9.csv (`bn_check.py`).
 
 `mi_cases.py` draws all ten cases in one figure and one case as its own strip. To annotate a strip, as
@@ -404,7 +405,7 @@ the plan before it ran. Fold 9 was used to tune the models, so a confirmation th
 findings without being fully independent. The two `mi_gain.py` runs with `--seeds`, a check made
 afterwards, repeat the split on seeds 3-4 alone, which the groups were not chosen on
 (figures/seeds34), and on all five seeds (figures/seeds01234). "The teacher flags it" averages the
-teachers of the seeds analysed, so those groups differ a little between the three runs.
+teachers of the seeds analyzed, so those groups differ a little between the three runs.
 
 ## Naming runs
 
