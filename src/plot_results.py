@@ -144,8 +144,8 @@ def main_figure(tests, table, out):
         xs, m = x[keep] + off[key], sub["mean"].values[keep]
         err = np.vstack([m - sub.ci_low.values[keep], sub.ci_high.values[keep] - m])
         a.errorbar(xs, m, yerr=err, fmt="none", ecolor=COLOR[key], elinewidth=1.3, capsize=0, zorder=2)
-        a.plot(xs, m, ls="-" if keep.sum() > 1 else "none", color=COLOR[key], lw=2, marker=MARKER[key], ms=7,
-               mec="white", mew=1, zorder=3, label=SHORT[key])
+        a.plot(xs, m, ls="none", color=COLOR[key], marker=MARKER[key], ms=7,   # no lines: they would run
+               mec="white", mew=1, zorder=3, label=SHORT[key])           # through the shifted markers
     a.set_xticks(x, NAMES)
     a.set_ylabel("macro-AUC, test fold")
     a.set_title("a  Test macro-AUC (mean of 3 seeds)", loc="left", fontsize=9, color=INK)
@@ -213,7 +213,7 @@ def mi_figure(mi, counts, out):
             m = sub["mean"].values
             ax.errorbar(x + off[key], m, yerr=[m - sub.ci_low.values, sub.ci_high.values - m], fmt="none",
                         ecolor=COLOR[key], elinewidth=1.3, capsize=0, zorder=2)
-            ax.plot(x + off[key], m, "-", color=COLOR[key], lw=2, marker=MARKER[key], ms=7, mec="white", mew=1,
+            ax.plot(x + off[key], m, ls="none", color=COLOR[key], marker=MARKER[key], ms=7, mec="white", mew=1,
                     zorder=3, label=SHORT[key])
         ax.set_xticks(x, NAMES)
         ax.set_title(titles[loc], loc="left", fontsize=9.5)
