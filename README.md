@@ -12,7 +12,7 @@ plan, a private doc; the report covers the same ground.
 ```
 data/       PTB-XL and the cached arrays (git-ignored; build them with prepare_data.py)
 figures/    plots for the report and poster
-results/    one folder per run: config, curve, checkpoints, fold-9 and fold-10 logits; only the
+results/    one folder per run: config, history, checkpoints, fold-9 and fold-10 logits; only the
             text records are in git (config, history, picks, score and bootstrap tables, logs)
 src/
   prepare_data.py   labels, folds, meta.csv, X.npy, normalization stats (checks every count)
