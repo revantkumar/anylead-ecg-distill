@@ -272,7 +272,7 @@ for M in E4 E5; do
 done
 ```
 
-Each model's own interval on each lead set, for the main table:
+Each model's own interval on each lead set, for Figure 2(a) and Table 5 of the report:
 
 ```bash
 python src/evaluate.py --bootstrap E1 --set L12 --fold 10
